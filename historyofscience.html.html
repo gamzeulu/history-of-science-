@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, shrink-to-fit=no">
+
+<title>Bilim Tarihi İnteraktif Atlası</title>
+
+<!-- Leaflet.js Harita Kütüphanesi Tasarım Dosyası -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" />
+
+<style>
+/* Dinamik CSS Değişkenleri - Varsayılan Karanlık Tema */
+:root {
+  --bg-main: #0b0f19;
+  --bg-glass: rgba(20, 24, 33, 0.85);
+  --bg-card: rgba(15, 22, 36, 0.95);
+  --border-glass: rgba(255, 255, 255, 0.08);
+  --text-main: #f3f4f6;
+  --text-muted: #9ca3af;
+  --text-content: #cbd5e1;
+  --accent: #3b82f6;
+  --btn-bg: #fff;
+  --btn-text: #000;
+  --panel-shadow: rgba(0, 0, 0, 0.4);
+}
+
+/* Aydınlık Tema Değişkenleri */
+[data-theme="light"] {
+  --bg-main: #f4f6f9;
+  --bg-glass: rgba(255, 255, 255, 0.85);
+  --bg-card: rgba(255, 255, 255, 0.98);
+  --border-glass: rgba(0, 0, 0, 0.08);
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  --text-content: #334155;
+  --btn-bg: #1e293b;
+  --btn-text: #fff;
+  --panel-shadow: rgba(0, 0, 0, 0.1);
+}
+
+html, body {
+  margin: 0; padding: 0; height: 100%; width: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg-main);
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.3s ease;
+}
+
+#map {
+  position: absolute;
+  top: 0; bottom: 0; left: 0; right: 0;
+  width: 100%; height: 100%;
+  z-index: 1;
+  background: var(--bg-main);
+}
+
+/* Siyah Beyaz Mod Filtresi */
+#map.grayscale-active .leaflet-tile-container {
+  filter: grayscale(100%) contrast(110%);
+}
+
+/* Modern Cam Efektli Paneller */
+.panel {
+  position: absolute; 
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-glass);
+  padding: 14px;
+  border-radius: 14px; 
+  box-shadow: 0 10px 30px var(--panel-shadow);
+  z-index: 1000; 
+  font-size: 13px; 
+  color: var(--text-main);
+  max-height: 30vh; 
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  transition: background 0.3s, border 0.3s, color 0.3s, box-shadow 0.3s;
+}
+
+#togglePanel { top: 20px; left: 20px; width: 160px; }
+#activePanel { top: 20px; right: 20px; width: 180px; }
+
+/* Zaman Kontrol Paneli */
+#controlPanel { 
+  position: absolute;
+  bottom: 30px; left: 50%; transform: translateX(-50%); 
+  width: 85%; max-width: 400px; text-align: center; max-height: none;
+  padding: 16px; border-radius: 16px;
+  z-index: 1001;
+}
+
+/* Hikaye ve Detay Kartı */
+#storyCard {
+  position: absolute;
+  bottom: -350px; left: 50%; transform: translateX(-50%);
+  width: 90%; max-width: 520px; 
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-glass);
+  color: var(--text-main);
+  border-radius: 20px; 
+  box-shadow: 0 15px 40px var(--panel-shadow);
+  z-index: 1002; 
+  transition: bottom 0.5s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s, border 0.3s, color 0.3s;
+  padding: 20px; 
+  box-sizing: border-box; 
+  max-height: 45vh; 
+  overflow-y: auto;
+}
+#storyCard.active { bottom: 180px; } 
+
+#storyCard .close-btn {
+  position: absolute; top: 12px; right: 18px; font-size: 22px; 
+  cursor: pointer; color: var(--text-muted); font-weight: 300;
+  transition: color 0.2s;
+}
+#storyCard .close-btn:hover { color: var(--text-main); }
+
+#storyBadge {
+  display: inline-block; padding: 4px 10px; border-radius: 20px; 
+  font-size: 10px; font-weight: 700; text-transform: uppercase; margin-bottom: 10px;
+  letter-spacing: 0.5px;
+}
+
+.panel b, #storyCard h3 { 
+  display: block; margin: 0 0 8px 0; 
+  border-bottom: 1px solid var(--border-glass); 
+  padding-bottom: 6px; font-weight: 600; letter-spacing: 0.5px;
+}
+#storyCard h3 { font-size: 18px; padding-right: 25px; border-bottom: none; margin-bottom: 4px; }
+#storyContent { font-size: 14px; color: var(--text-content); line-height: 1.6; transition: color 0.3s; }
+
+#activeList { padding-left: 0; margin: 0; list-style-type: none; }
+#activeList li { 
+  margin-bottom: 4px; cursor: pointer; padding: 8px; border-radius: 8px; 
+  transition: all 0.2s ease; display: flex; align-items: center; gap: 8px;
+}
+#activeList li:hover { background: rgba(0,0,0,0.04); }
+[data-theme="dark"] #activeList li:hover { background: rgba(255,255,255,0.05); }
+
+button {
+  padding: 12px; border: 0; background: var(--btn-bg); color: var(--btn-text); 
+  border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 14px;
+  width: 100%; -webkit-appearance: none; transition: all 0.2s;
+}
+button:active { transform: scale(0.98); opacity: 0.9; }
+
+/* Şık Slider Tasarımı */
+input[type="range"] {
+  width: 100%; margin: 14px 0;
+  height: 5px; -webkit-appearance: none; background: var(--border-glass); border-radius: 10px;
+  outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%; 
+  background: var(--btn-bg); cursor: pointer; transition: transform 0.1s;
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.2); }
+
+label { 
+  display: flex; align-items: center; gap: 8px;
+  margin-bottom: 6px; cursor: pointer; padding: 4px 6px; border-radius: 6px;
+  transition: background 0.2s;
+}
+label:hover { background: rgba(0,0,0,0.04); }
+[data-theme="dark"] label:hover { background: rgba(255,255,255,0.05); }
+
+input[type="checkbox"] { 
+  accent-color: var(--accent); width: 15px; height: 15px; margin: 0;
+}
+#infoHint { font-size: 11px; color: var(--text-muted); margin-bottom: 8px; display: block; }
+
+/* Raptiye (📍) Simgesinin Sabit ve Net Durması İçin CSS */
+.city-pin-icon {
+  background: none !important;
+  border: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 32px !important;
+  height: 32px !important;
+}
+
+.city-pin-icon span {
+  font-size: 26px;
+  line-height: 1;
+  filter: drop-shadow(0 3px 5px rgba(0,0,0,0.5));
+  cursor: pointer;
+  display: inline-block;
+  animation: pinBounce 2s infinite ease-in-out;
+}
+
+/* Hafif yukarı aşağı süzülme efekti (Raptiyeyi bozmaz) */
+@keyframes pinBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+/* Mobil Ekran Düzenlemeleri - Çakışmalar Giderildi */
+@media(max-width: 767px) {
+  .panel { font-size: 12px; padding: 10px; }
+  #togglePanel { top: 15px; left: 15px; width: 125px; max-height: 20vh; }
+  #activePanel { top: 15px; right: 15px; width: 135px; max-height: 20vh; }
+  #controlPanel { bottom: 15px; width: 92%; padding: 12px; }
+  #storyCard { max-height: 38vh; }
+  #storyCard.active { bottom: 165px; width: 92%; z-index: 1005; }
+  button { padding: 10px; font-size: 13px; }
+}
+</style>
+</head>
+<body data-theme="dark">
+
+<div id="map"></div>
+
+<div id="togglePanel" class="panel">
+  <b>Filtrele</b>
+  <div id="checkboxes"></div>
+</div>
+
+<div id="activePanel" class="panel">
+  <b>Bilim İnsanları</b>
+  <span id="infoHint">📱 İsme dokun & incele</span>
+  <ul id="activeList"></ul>
+</div>
+
+<div id="storyCard">
+  <span class="close-btn" onclick="closeStoryCard()">×</span>
+  <span id="storyBadge">Biyografi</span>
+  <h3 id="storyTitle">Bilim İnsanı Adı</h3>
+  <div id="storyContent">Hikaye detayları...</div>
+</div>
+
+<div id="controlPanel" class="panel">
+  <b style="font-size: 15px;">Yıl: <span id="yearLabel" style="color: var(--accent);">700</span></b>
+  <input type="range" min="700" max="1500" value="700" id="yearSlider">
+  <button id="playBtn" onclick="togglePlay()">▶ Oynat</button>
+</div>
+
+<!-- Leaflet.js Harita İşlev kütüphanesi -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+
+<script>
+// Harita Başlangıcı
+let map = L.map("map", {
+  tap: false, 
+  zoomControl: false,
+  bounceAtZoomLimits: true
+}).setView([34, 43], 4);
+
+// Harita Altlık URL'leri
+const mapStyles = {
+  dark: "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+  light: "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
+};
+
+// İlk katmanı oluşturma
+let baseTileLayer = L.tileLayer(mapStyles.dark, {
+  maxZoom: 18,
+  attribution: '&copy; CartoDB'
+}).addTo(map);
+
+let currentYear = 700;
+let playing = false;
+let timer = null;
+let selectedScholarIndex = null;
+
+// Ortak Şehirleri Bağımsızlaştıran Sabit Katman Grubu
+let sharedCitiesLayer = L.layerGroup().addTo(map);
+
+/* ANA VERİ SETİ */
+const scholars = [
+  {
+    name: "Cabir bin Hayyan", color: "#f1c40f", start: 721, visibility: true,
+    timeline: [
+      {year: 721, city: "Tus", pos: [36.48, 59.54], story: "Horasan'ın Tus şehrinde doğdu. Eczacı olan babasından maddelerin gizemini öğrendi, gençlik yıllarında ilk felsefi eğitimlerini burada aldı."},
+      {year: 760, city: "Kufe", pos: [32.02, 44.39], story: "Dönemin ilim merkezi Kufe'ye geçti. Kurduğu laboratuvarda ilk kez damıtma imbiğini geliştirdi ve nitrik asidi keşfederek modern kimyanın temellerini attı."},
+      {year: 780, city: "Bağdat", pos: [33.31, 44.36], story: "Halife Harun Reşid'in davetiyle Bağdat sarayına katıldı. Saray eczacılığını yönetirken 'Kitab el-Kimya' eserini yazarak tıp ve metalurji alanında çığır açtı."}
+    ]
+  },
+  {
+    name: "İbn Sina", color: "#3b82f6", start: 980, visibility: true,
+    timeline: [
+      {year: 980, city: "Buhara", pos: [39.77, 64.42], story: "Buhara'da doğdu. 18 yaşında hükümdarı tedavi edince Samani Saray Kütüphanesi'ne girme hakkı kazandı ve tıp çalışmalarını devasa bir düzeye ulaştırdı."},
+      {year: 1000, city: "Harezm", pos: [41.55, 60.62], story: "Siyasi kargaşalar sonucu Harezm bölgesine geçti. Burada diğer büyük deha el-Biruni ile tanışarak evrenin yapısı üzerine ortak bilimsel mektuplaşmalar yaptı."},
+      {year: 1010, city: "Rey", pos: [35.68, 51.38], story: "Savaşlar yüzünden Rey şehrine sığındı. Büveyhi hanedanının sarayında başhekimlik yaparken, tıp dünyasını asırlarca yönetecek 'El-Kanun fi't-Tıbb' kitabına başladı."},
+      {year: 1020, city: "İsfahan", pos: [32.66, 51.68], story: "Hayatının son dönemini geçireceği İsfahan'da vezirlik yaptı. Öğrencilerine sabaha kadar ders verip felsefi başyapıtı 'Kitabü'ş-Şifa'yı burada tamamladı."}
+    ]
+  },
+  {
+    name: "El-Biruni", color: "#ef4444", start: 973, visibility: true,
+    timeline: [
+      {year: 973, city: "Harezm", pos: [41.55, 60.62], story: "Harezm'de doğdu. Erken yaşta matematik ve coğrafya çalıştı. Dünya'nın çapını hesaplayabilmek için ilk küresel geometri modellerini burada geliştirdi."},
+      {year: 995, city: "Cürcan", pos: [36.84, 54.44], story: "Bölgedeki karışıklıklardan kaçıp Hazar kıyısındaki Cürcan'a yerleşti. Kadim medeniyetlerin takvimlerini inceleyen ünlü kronoloji eseri 'Asar-ül Bakiye'yi yazdı."},
+      {year: 1017, city: "Gazne", pos: [33.55, 68.41], story: "Gazneli Mahmud'un Harezm'i almasıyla esir/alim olarak Gazne sarayına getirildi. Sultan onun dehasını görüp 'Sarayımın en değerli hazinesi' ilan etti."},
+      {year: 1030, city: "Hindistan", pos: [28.61, 77.20], story: "Sultanın Hindistan seferine katıldı. Sanskritçe öğrenip Hint kültürünü inceledi ve dünyanın ilk antropoloji-coğrafya eseri olan 'Tahkîk mâ li'l-Hind'i yazdı."}
+    ]
+  },
+  {
+    name: "İbn Haldun", color: "#10b981", start: 1332, visibility: true,
+    timeline: [
+      {year: 1332, city: "Tunus", pos: [36.80, 10.18], story: "Tunus'ta asil bir ailede doğdu. Endülüs'ten gelen hocalardan ders alarak fıkıh, mantık ve tarih eğitimi gördü. Siyaset teorisinin temelleri burada atıldı."},
+      {year: 1350, city: "Cezayir", pos: [36.75, 3.05], story: "Kuzey Afrika'da çeşitli emirliklerde elçilik ve kadılık yaptı. Kabilelerin yaşam tarzını inceleyerek göçebelik-yerleşiklik teorisini üretti."},
+      {year: 1360, city: "Fas", pos: [34.02,-6.84], story: "Fas Sultanlığı bünyesinde üst düzey devlet görevlisi oldu. Saray içindeki entrikalara şahit olması, devletlerin yükseliş ve çöküş yasalarını anlamasını sağladı."},
+      {year: 1375, city: "Endülüs", pos: [37.38,-5.98], story: "Granada'ya giderek Sultan adına İspanyol Krallığı ile diplomatik müzakereler yürüttü. Batı dünyasının idari mekanizmalarını yakından gözlemleme fırsatı buldu."},
+      {year: 1382, city: "Kahire", pos: [30.04, 31.23], story: "Kahire'ye yerleşip başkadı oldu. Tarih felsefesinin, sosyolojinin ve iktisadın babası kabul edilen dev eseri 'Mukaddime'yi bu olgunluk döneminde tamamladı."}
+    ]
+  },
+  {
+    name: "İbn Tufeyl", color: "#a855f7", start: 1105, visibility: true,
+    timeline: [
+      {year: 1105, city: "Cadiz", pos: [36.52,-6.28], story: "Endülüs'ün Cadiz bölgesinde doğdu. Tıp, matematik ve felsefe eğitimleri aldı, bölge halkı arasında şifacı kimliğiyle tanındı."},
+      {year: 1130, city: "Fas", pos: [34.02,-6.84], story: "Kuzey Afrika'ya geçerek Muvahhidler hanedanının sarayında doktor ve kâtip olarak çalıştı. Dönemin entelektüel çevreleriyle yakın bağlar kurdu."},
+      {year: 1150, city: "Cordoba", pos: [37.88,-4.77], story: "Kurtuba'da saray hekimliğine yükseldi. Dünya edebiyat ve felsefe tarihinin ilk felsefi romanı kabul edilen, ıssız adada büyüyen bir çocuğun Allah'ı bulmasını anlatan 'Hayy bin Yakzan'ı burada yazdı."}
+    ]
+  },
+  {
+    name: "Ebubekir er-Razi", color: "#14b8a6", start: 865, visibility: true,
+    timeline: [
+      {year: 865, city: "Rey", pos: [35.68, 51.38], story: "Rey şehrinde doğdu. Gençliğinde müzik ve simya ile uğraştıktan sonra tıp bilimine yöneldi. Şehrin en büyük hastanesinin başhekimi oldu."},
+      {year: 900, city: "Bağdat", pos: [33.31, 44.36], story: "Bağdat'a davet edilerek meşhur Adudi Hastanesi'nin kurucu başhekimi oldu. Hastane yerini seçerken şehrin farklı yerlerine et asıp en geç bozulan yeri seçmesi tıp tarihine geçen muazzam bir hijyen adımıdır."}
+    ]
+  },
+  {
+    name: "Ali Kuşçu", color: "#f97316", start: 1403, visibility: true,
+    timeline: [
+      {year: 1403, city: "Semerkand", pos: [39.65, 66.95], story: "Semerkand'da doğdu. Uluğ Bey'in başastronomu oldu ve meşhur Semerkand Rasathanesi'ni yönetti. Yıldız haritalarının çıkarılmasında başrol oynadı."},
+      {year: 1470, city: "İstanbul", pos: [41.00, 28.97], story: "Fatih Sultan Mehmed'in büyük ricası üzerine İstanbul'a geldi. Sahn-ı Seman Medresesi'nin müfredatını hazırladı, Ayasofya Medresesi'nde astronomi dersleri vererek Osmanlı bilimini zirveye taşıdı."}
+    ]
+  },
+  {
+    name: "Ömer Hayyam", color: "#ea580c", start: 1048, visibility: true,
+    timeline: [
+      {year: 1048, city: "Nişabur", pos: [36.21, 58.79], story: "Nişabur'da doğdu. Felsefe ve edebiyatın yanında harika bir matematikçiydi. Üçüncü derece denklemleri geometri kullanarak çözen ilk kişilerden biri oldu."},
+      {year: 1065, city: "Harezm", pos: [41.55, 60.62], story: "Harezm bölgesinde Selçuklu Sultanı Melikşah'ın davetiyle Celali Takvimi'ni hazırlayan heyetin başına geçti. Güneş yılına dayalı bu takvim tarihin en az hatalı takvidir."}
+    ]
+  },
+  {
+    name: "İbn Rüşd", color: "#22c55e", start: 1126, visibility: true,
+    timeline: [
+      {year: 1126, city: "Kurtuba", pos: [37.88,-4.77], story: "Kurtuba'da (Cordoba) hukukçu bir ailede doğdu. Felsefe, tıp ve dini ilimleri birleştirdi. Aristoteles şerhleriyle Batı felsefe dünyasını (Averroizm) derinden sarstı."},
+      {year: 1160, city: "Marakeş", pos: [31.62,-7.98], story: "Muvahhidler Sultanı'nın davetiyle Fas/Marakeş'e saray hekimi ve kadı olarak atandı. Akıl ile inancın çelişmediğini savunan dev felsefi eserlerini burada yazdı."}
+    ]
+  },
+  {
+    name: "Hasan bin Heysem", color: "#06b6d4", start: 965, visibility: true,
+    timeline: [
+      {year: 965, city: "Basra", pos: [30.50, 47.78], story: "Basra'da doğdu. Matematik ve fizik üzerine çalıştı. Nil Nehri'nin sularını kontrol altına alacak bir baraj projesi tasarlamasıyla ün kazandı."},
+      {year: 1010, city: "Kahire", pos: [30.04, 31.23], story: "Fatimi halifesi tarafından Kahire'ye davet edildi. Baraj projesi başarısız olunca cezalandırılmamak için akıl sağlığı yerinde değilmiş gibi yaptı ve ev hapsinde kaldı. Bu karanlık odada ışığın kırılmasını keşfederek modern optik biliminin temeli olan 'Kitab el-Menazır'ı yazdı."}
+    ]
+  },
+  {
+    name: "İmam Gazali", color: "#c084fc", start: 1058, visibility: true,
+    timeline: [
+      {year: 1058, city: "Tus", pos: [36.48, 59.54], story: "Tus şehrinde doğdu. Kelam ve fıkıh eğitimlerini tamamladıktan sonra Selçuklu veziri Nizamülmülk'ün dikkatini çekerek genç yaşta büyük bir otorite haline geldi."},
+      {year: 1080, city: "Nişabur", pos: [36.21, 58.79], story: "Dönemin en elit üniversitesi olan Nişabur Nizamiye Medresesi'ne başmüderris (rektör) olarak atandı. İslam felsefesi ve tasavvuf sentezini oluşturan dev eserlerinin temelini attı."}
+    ]
+  },
+  {
+    name: "El-Harezmi", color: "#0d9488", start: 780, visibility: true,
+    timeline: [
+      {year: 780, city: "Harezm", pos: [41.55, 60.62], story: "Harezm'de doğdu. Genç yaşta sayı sistemleri ve astronomi üzerine yaptığı çalışmalarla adını tüm İslam coğrafyasına duyurdu."},
+      {year: 820, city: "Bağdat", pos: [33.31, 44.36], story: "Bağdat'taki Beytü'l-Hikme'nin (Bilgelik Evi) başına getirildi. Hint sayı sistemini alıp 'sıfır' (sifr) kavramını ekleyerek tarihin ilk cebir kitabı olan 'El-Kitabü'l-Muhtasar fi Hesabi'l-Cebri ve'l-Mukabele'yi yazdı. Bugün kullandığımız 'Algoritma' kelimesi onun isminden (Al-Khwarizmi) türemiştir."}
+    ]
+  }
+];
+
+const cityStories = {
+  "Bağdat": "<b>Beytü'l-Hikme (Bilgelik Evi) Çağı:</b> 8. ve 9. yüzyıllarda dünyanın bilim kalbi buradaydı. El-Harezmi, Cabir bin Hayyan ve Er-Razi gibi dehalar burada modern cebir, kimya ve tıp bilimlerini kurdular.",
+  "Harezm": "<b>Ceyhun Havzası Akademisi:</b> El-Harezmi, İbn Sina, El-Biruni ve Ömer Hayyam'ın yollarının kesiştiği, matematik ve küresel geometrinin dünya tarihindeki en parlak dönemini yaşadığı havza.",
+  "Rey": "<b>Büyük İpek Yolu Kavşağı:</b> Doğu-Batı ticaretinin kalbindeki Rey, İbn Sina ve Ebubekir er-Razi gibi dev tıp alimlerinin başhekimlik yaptığı dev kütüphanelere ve tıp merkezlerine sahipti.",
+  "Kahire": "<b>Optik ve Sosyolojinin Beşiği:</b> İbn Haldun'un sosyolojiyi olgunlaştırdığı, İbnü'l-Heysem'in ev hapsindeki karanlık odada modern optik bilimini kurduğu efsanevi şehir."
+};
+
+/* HARİTA ETKİLEŞİMLERİ */
+scholars.forEach((s, idx) => {
+  s.poly = L.polyline([], { color: s.color, weight: 3.5, opacity: 0.85 }).addTo(map);
+
+  s.fullPoly = L.polyline(s.timeline.map(p => p.pos), {
+    color: s.color, weight: 4, opacity: 0.25, dashArray: "6, 12"
+  });
+
+  s.marker = L.circleMarker([0, 0], {
+    radius: 8, fillColor: s.color, fillOpacity: 1, color: "#fff", weight: 2
+  }).on('click', (e) => {
+    L.DomEvent.stopPropagation(e);
+    selectScholar(idx);
+  });
+});
+
+map.on('click', (e) => {
+  if (e.originalEvent.target.id === "map") {
+    unselectScholar();
+    closeStoryCard();
+  }
+});
+
+// SABİTLENMİŞ ORTAK ŞEHİRLER FONKSİYONU
+function drawSharedCities(){
+  sharedCitiesLayer.clearLayers();
+  
+  let cityMap = {};
+  scholars.forEach(s => {
+    s.timeline.forEach(p => {
+      if(!cityMap[p.city]) cityMap[p.city] = {pos: p.pos, list: []};
+      if(!cityMap[p.city].list.includes(s.name)) cityMap[p.city].list.push(s.name);
+    });
+  });
+
+  Object.entries(cityMap).forEach(([city, d]) => {
+    if(d.list.length >= 2 || cityStories[city]){
+      let marker = L.marker(d.pos, {
+        icon: L.divIcon({
+          html: `<span>📍</span>`,
+          className: 'city-pin-icon', 
+          iconSize: [32, 32],
+          iconAnchor: [16, 28]
+        })
+      });
+
+      marker.on('click', (e) => {
+        L.DomEvent.stopPropagation(e);
+        openCityCard(city, d.list);
+        map.flyTo(d.pos, 5, { duration: 1.2 });
+      });
+
+      sharedCitiesLayer.addLayer(marker);
+    }
+  });
+}
+
+function openScholarCard(scholarIdx, station) {
+  let s = scholars[scholarIdx];
+  let card = document.getElementById("storyCard");
+  let badge = document.getElementById("storyBadge");
+  
+  badge.style.backgroundColor = s.color;
+  badge.style.color = (s.color === "#f1c40f") ? "#000" : "#fff";
+  badge.innerText = `Seyahat Günlüğü (${station.year})`;
+  
+  document.getElementById("storyTitle").innerText = `${s.name} — ${station.city}`;
+  document.getElementById("storyContent").innerHTML = station.story;
+  
+  card.classList.add("active");
+}
+
+function openCityCard(cityName, scholarList) {
+  let card = document.getElementById("storyCard");
+  let badge = document.getElementById("storyBadge");
+  
+  badge.style.backgroundColor = "var(--accent)";
+  badge.style.color = "#fff";
+  badge.innerText = `Ortak Bilim Merkezi`;
+  
+  let historyText = cityStories[cityName] || "Tarih boyunca bilim insanlarının göç yolları üzerinde yer almış önemli bir medeniyet havzası.";
+  let scholarsText = scholarList.length > 0 ? `<br><br><b style="color:var(--accent)">Yolu Geçen Alimler:</b> ${scholarList.join(", ")}` : "";
+  
+  document.getElementById("storyTitle").innerText = `📌 ${cityName}`;
+  document.getElementById("storyContent").innerHTML = historyText + scholarsText;
+  
+  card.classList.add("active");
+}
+
+function closeStoryCard() {
+  document.getElementById("storyCard").classList.remove("active");
+}
+
+function selectScholar(index) {
+  if (!scholars[index].visibility || currentYear < scholars[index].start) return;
+  
+  unselectScholar();
+  selectedScholarIndex = index;
+  let s = scholars[index];
+  
+  scholars.forEach((other, i) => {
+    if (i !== index) {
+      other.poly.setStyle({ opacity: 0.05, weight: 1.5 });
+      if(map.hasLayer(other.marker)) other.marker.setStyle({ fillOpacity: 0.1, opacity: 0.1 });
+    }
+  });
+
+  s.fullPoly.addTo(map);
+  s.poly.setStyle({ opacity: 1, weight: 5 });
+
+  let passedStations = s.timeline.filter(p => p.year <= currentYear);
+  if(passedStations.length > 0) {
+    let lastStation = passedStations[passedStations.length - 1];
+    openScholarCard(index, lastStation);
+  }
+
+  map.flyToBounds(s.fullPoly.getBounds(), { padding: [60, 60], duration: 1.2 });
+  updateYear(currentYear);
+}
+
+function unselectScholar() {
+  selectedScholarIndex = null;
+  scholars.forEach(s => {
+    if (map.hasLayer(s.fullPoly)) map.removeLayer(s.fullPoly);
+    s.poly.setStyle({ opacity: 0.85, weight: 3.5 });
+    s.marker.setStyle({ fillOpacity: 1, opacity: 1 });
+  });
+  updateYear(currentYear);
+}
+
+function updateYear(y){
+  currentYear = y;
+  document.getElementById("yearLabel").innerText = y;
+  document.getElementById("yearSlider").value = y;
+  
+  let listHtml = "";
+
+  scholars.forEach((s, idx) => {
+    if (!s.visibility || y < s.start) {
+      if (map.hasLayer(s.poly)) map.removeLayer(s.poly);
+      if (map.hasLayer(s.marker)) map.removeLayer(s.marker);
+      return;
+    }
+
+    let isSelected = selectedScholarIndex === idx;
+    let bgStyle = isSelected ? `background: rgba(150,150,150,0.15); font-weight: 600; border-left: 4px solid ${s.color};` : '';
+    
+    listHtml += `<li style="${bgStyle}" onclick="selectScholar(${idx}); event.stopPropagation();">
+      <span style="color:${s.color}; font-size: 14px;">■</span> ${s.name} <small style="color:var(--text-muted)">(${s.start})</small>
+    </li>`;
+
+    let passedStations = s.timeline.filter(p => p.year <= y);
+    s.poly.setLatLngs(passedStations.map(p => p.pos));
+    
+    if (!map.hasLayer(s.poly)) map.addLayer(s.poly);
+
+    if (passedStations.length > 0) {
+      let currentStation = passedStations[passedStations.length - 1];
+      s.marker.setLatLng(currentStation.pos);
+      
+      if (isSelected) {
+        openScholarCard(idx, currentStation);
+      }
+      
+      if (!map.hasLayer(s.marker)) map.addLayer(s.marker);
+    }
+  });
+
+  document.getElementById("activeList").innerHTML = listHtml || "<li>Kayıtlı bilim insanı yok.</li>";
+}
+
+function togglePlay(){
+  playing = !playing;
+  let btn = document.getElementById("playBtn");
+  
+  if(!playing){
+    if(timer) clearInterval(timer);
+    btn.innerText = "▶ Oynat";
+    return;
+  }
+
+  btn.innerText = "⏸ Durdur";
+  unselectScholar();
+  closeStoryCard();
+
+  timer = setInterval(() => {
+    if(currentYear >= 1500){
+      clearInterval(timer);
+      playing = false;
+      btn.innerText = "▶ Yeniden Başlat";
+      currentYear = 700;
+      return;
+    }
+    currentYear++;
+    updateYear(currentYear);
+  }, 65);
+}
+
+let panels = document.querySelectorAll('.panel, #storyCard');
+panels.forEach(p => {
+  L.DomEvent.disableScrollPropagation(p);
+  L.DomEvent.disableClickPropagation(p);
+});
+
+document.getElementById("yearSlider").oninput = e => {
+  if(playing) togglePlay();
+  updateYear(+e.target.value);
+};
+
+function buildUI(){
+  let box = document.getElementById("checkboxes");
+  
+  let html = `
+    <label style="border-bottom: 1px solid var(--border-glass); padding-bottom: 8px; margin-bottom: 8px;">
+      <input type="checkbox" onchange="toggleTheme(this.checked)">
+      <span style="font-weight: 600;">☀️ Aydınlık Tema</span>
+    </label>
+    <label style="border-bottom: 1px solid var(--border-glass); padding-bottom: 8px; margin-bottom: 8px;">
+      <input type="checkbox" onchange="toggleGrayscale(this.checked)">
+      <span style="font-weight: 600;">🎛️ Siyah Beyaz</span>
+    </label>
+  `;
+  
+  scholars.forEach((s, i) => {
+    html += `<label><input type="checkbox" checked onchange="toggleScholar(${i}, this.checked)"><span><span style="color:${s.color}">■</span> ${s.name}</span></label>`;
+  });
+  box.innerHTML = html;
+}
+
+function toggleScholar(index, isChecked){
+  scholars[index].visibility = isChecked;
+  if(!isChecked && selectedScholarIndex === index) {
+    unselectScholar();
+    closeStoryCard();
+  }
+  updateYear(currentYear);
+}
+
+function toggleTheme(isLight) {
+  const body = document.body;
+  if (isLight) {
+    body.setAttribute("data-theme", "light");
+    baseTileLayer.setUrl(mapStyles.light);
+  } else {
+    body.setAttribute("data-theme", "dark");
+    baseTileLayer.setUrl(mapStyles.dark);
+  }
+}
+
+function toggleGrayscale(isGrayscale) {
+  const mapContainer = document.getElementById("map");
+  if (mapContainer) {
+    if (isGrayscale) {
+      mapContainer.classList.add("grayscale-active");
+    } else {
+      mapContainer.classList.remove("grayscale-active");
+    }
+  }
+}
+
+// Başlatma Komutları
+buildUI();
+drawSharedCities();
+updateYear(700);
+
+window.addEventListener('load', function() {
+  setTimeout(function() { map.invalidateSize(); }, 100);
+  setTimeout(function() { map.invalidateSize(); }, 400);
+});
+window.addEventListener('resize', function() { map.invalidateSize(); });
+
+</script>
+</body>
+</html>
