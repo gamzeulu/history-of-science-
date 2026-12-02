@@ -331,13 +331,15 @@ z-index: 2000;
 overflow-y: auto;
 color: var(--text-main);
 background:
-radial-gradient(ellipse at 50% 30%, rgba(56, 178, 165, 0.16), transparent 55%),
+linear-gradient(180deg, rgba(7, 13, 18, 0.38), rgba(7, 13, 18, 0.72)),
+url("intro-background.jpg") center / cover no-repeat,
 linear-gradient(145deg, #0b0f19, #111b26 55%, #0b0f19);
 }
 
 [data-theme="light"] .intro-screen {
 background:
-radial-gradient(ellipse at 50% 30%, rgba(15, 118, 110, 0.12), transparent 58%),
+linear-gradient(180deg, rgba(245, 248, 247, 0.56), rgba(245, 248, 247, 0.74)),
+url("intro-background.jpg") center / cover no-repeat,
 linear-gradient(145deg, #f3f6f7, #e8edf0 55%, #f8fafb);
 }
 
@@ -371,25 +373,7 @@ box-sizing: border-box;
 margin: auto;
 padding: clamp(32px, 7vw, 72px) 24px;
 text-align: center;
-border: 1px solid var(--border-glass);
-border-radius: 32px;
-background: var(--bg-glass);
-backdrop-filter: blur(20px);
--webkit-backdrop-filter: blur(20px);
-box-shadow: 0 24px 80px var(--panel-shadow);
-}
-
-.intro-emblem {
-width: 64px;
-height: 64px;
-display: grid;
-place-items: center;
-margin: 0 auto 24px;
-border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
-border-radius: 22px;
-background: color-mix(in srgb, var(--accent) 16%, transparent);
-color: var(--accent);
-font-size: 30px;
+text-shadow: 0 2px 24px rgba(0, 0, 0, 0.52);
 }
 
 .intro-eyebrow {
@@ -438,13 +422,64 @@ padding-top: 20px;
 border-top: 1px solid var(--border-glass);
 }
 
-#references h2 {
+#references summary {
 margin: 0;
 color: var(--text-muted);
 font-size: 14px;
 font-weight: 600;
 letter-spacing: 0.03em;
+cursor: pointer;
+list-style: none;
 }
+
+#references summary::-webkit-details-marker { display: none; }
+#references summary::after {
+content: "+";
+float: right;
+color: var(--accent);
+font-size: 18px;
+line-height: 1;
+}
+#references[open] summary::after { content: "−"; }
+
+#referenceContent {
+display: grid;
+gap: 8px;
+padding-top: 10px;
+color: var(--text-content);
+font-size: 13px;
+line-height: 1.6;
+}
+
+#referenceContent p { margin: 0; }
+#referenceContent a { color: var(--accent); }
+
+#referenceList {
+margin: 0;
+padding: 0;
+list-style: none;
+}
+
+#referenceList li { border-top: 1px solid var(--border-glass); }
+#referenceList strong,
+#referenceList a {
+display: block;
+}
+#referenceList strong {
+padding-top: 8px;
+color: var(--text-main);
+}
+#referenceList a {
+padding: 2px 0 8px;
+text-decoration: none;
+}
+#referenceList a:hover { text-decoration: underline; }
+#referenceList a:focus-visible {
+outline: 2px solid var(--accent);
+outline-offset: 2px;
+}
+
+#referenceNote { color: var(--text-muted); }
 
 body.intro-active #map,
 body.intro-active #brandPanel,
@@ -469,8 +504,7 @@ font-size: 11px;
 
 @media(max-width: 767px) {
 .intro-layout { width: calc(100% - 28px); padding: 14px 0; }
-.intro-hero { padding: 42px 18px; border-radius: 26px; }
-.intro-emblem { width: 54px; height: 54px; margin-bottom: 20px; border-radius: 18px; }
+.intro-hero { padding: 42px 18px; }
 .intro-description { margin: 18px auto 24px; }
 #references { padding-top: 16px; }
 }
@@ -486,19 +520,32 @@ font-size: 11px;
 </nav>
 
 <section class="intro-hero">
-<div class="intro-emblem" aria-hidden="true">✦</div>
 <p class="intro-eyebrow" id="introEyebrow">700–1500 · Bilginin yolculuğu</p>
 <h1 id="introQuestion">İlim bulaşıcı mıdır?</h1>
-<p class="intro-description" id="introDescription">Bilginin şehirler, âlimler ve yüzyıllar boyunca nasıl yayıldığını keşfedin.</p>
+<p class="intro-description" id="introDescription">On âlimin izini sürerek bilginin şehirler arasında nasıl yayıldığını birlikte keşfedelim.</p>
 <button type="button" id="revealAtlasBtn" onclick="openAtlas()">
-<span id="revealAtlasLabel">Cevabı Gör</span><span class="intro-button-arrow" aria-hidden="true">→</span>
+<span id="revealAtlasLabel">Haritayı Keşfet</span><span class="intro-button-arrow" aria-hidden="true">→</span>
 </button>
 </section>
 
-<section id="references" aria-labelledby="referencesTitle">
-<h2 id="referencesTitle">Kaynakça</h2>
-<div id="referenceContent"></div>
-</section>
+<details id="references">
+<summary id="referencesTitle">Kaynakça</summary>
+<div id="referenceContent">
+<p id="referenceNote">Bilim insanlarının biyografilerine dair seçili kaynaklar. Bazı tarih ve güzergâhlar kaynaklara göre değişebilir.</p>
+<ul id="referenceList">
+<li><strong data-reference-name data-tr="Câbir b. Hayyân" data-en="Jabir ibn Hayyan">Câbir b. Hayyân</strong><a href="https://islamansiklopedisi.org.tr/cabir-b-hayyan" target="_blank" rel="noopener noreferrer">TDV İslâm Ansiklopedisi</a></li>
+<li><strong data-reference-name data-tr="İbn Sînâ" data-en="Avicenna (Ibn Sina)">İbn Sînâ</strong><a href="https://islamansiklopedisi.org.tr/ibn-sina" target="_blank" rel="noopener noreferrer">TDV İslâm Ansiklopedisi</a><a href="https://dergipark.org.tr/tr/download/article-file/774858" target="_blank" rel="noopener noreferrer">PDF — Çetin Yıldız, “Ebuzziya Tevfik Tarafından Yazılan İbn-i Sînâ Biyografisi” (2019)</a><a href="https://dergipark.org.tr/tr/download/article-file/3529855" target="_blank" rel="noopener noreferrer">PDF — Hilmi Özden, “Büyük Türk Bilgini İbn-i Sînâ” (2023)</a></li>
+<li><strong data-reference-name data-tr="El-Bîrûnî" data-en="Al-Biruni">El-Bîrûnî</strong><a href="https://islamansiklopedisi.org.tr/biruni" target="_blank" rel="noopener noreferrer">TDV İslâm Ansiklopedisi</a></li>
+<li><strong data-reference-name data-tr="İbn Haldûn" data-en="Ibn Khaldun">İbn Haldûn</strong><a href="https://islamansiklopedisi.org.tr/ibn-haldun" target="_blank" rel="noopener noreferrer">TDV İslâm Ansiklopedisi</a><a href="https://archive.org/download/IbnKhaldunByMohammadAbdullahEnan1941/IbnKhaldunLifeAndWorksByEnan.pdf" target="_blank" rel="noopener noreferrer">PDF — Mohammad Abdullah Enan, “Ibn Khaldun: His Life and Works” (1941; Internet Archive, CC0)</a></li>
+<li><strong data-reference-name data-tr="İbn Tufeyl" data-en="Ibn Tufayl">İbn Tufeyl</strong><a href="https://islamansiklopedisi.org.tr/ibn-tufeyl" target="_blank" rel="noopener noreferrer">TDV İslâm Ansiklopedisi</a></li>
+<li><strong data-reference-name data-tr="Ebû Bekir er-Râzî" data-en="Abu Bakr al-Razi">Ebû Bekir er-Râzî</strong><a href="https://islamansiklopedisi.org.tr/razi-ebu-bekir" target="_blank" rel="noopener noreferrer">TDV İslâm Ansiklopedisi</a><a href="https://islamdusunceatlasi.org/ebu-bekir-er-razi/68" target="_blank" rel="noopener noreferrer">İslâm Düşünce Atlası</a></li>
+<li><strong data-reference-name data-tr="Ömer Hayyam" data-en="Omar Khayyam">Ömer Hayyam</strong><a href="https://islamansiklopedisi.org.tr/omer-hayyam" target="_blank" rel="noopener noreferrer">TDV İslâm Ansiklopedisi</a><a href="https://dergipark.org.tr/tr/download/article-file/3650725" target="_blank" rel="noopener noreferrer">PDF — Berna Karagözoğlu, “Büyük Selçuklu Döneminin Ünlü Astronomu Ömer Hayyâm ve Astronomi Çalışmalarının Rubâilerine Yansımaları” (2023)</a></li>
+<li><strong data-reference-name data-tr="İbnü’l-Heysem" data-en="Ibn al-Haytham">İbnü’l-Heysem</strong><a href="https://islamansiklopedisi.org.tr/ibnul-heysem" target="_blank" rel="noopener noreferrer">TDV İslâm Ansiklopedisi</a><a href="https://belleten.gov.tr/tam-metin/2412/tur" target="_blank" rel="noopener noreferrer">“İbn El-Heysem'in Işık Üzerine Adlı Çalışması” — Belleten, 61/230 (1997)</a><a href="https://belleten.gov.tr/tam-metin-pdf/2412/tur" target="_blank" rel="noopener noreferrer">PDF (Belleten)</a><a href="https://www.cambridge.org/core/journals/arabic-sciences-and-philosophy/article/abs/ibn-alhaytham-on-binocular-vision-a-precursor-of-physiological-optics/3F587DD7FF9F57F739C96937EB47403F" target="_blank" rel="noopener noreferrer">“Ibn al-Haytham on binocular vision” — Cambridge Core</a></li>
+<li><strong data-reference-name data-tr="İmam Gazzâlî" data-en="Al-Ghazali">İmam Gazzâlî</strong><a href="https://islamansiklopedisi.org.tr/gazzali" target="_blank" rel="noopener noreferrer">TDV İslâm Ansiklopedisi</a></li>
+<li><strong data-reference-name data-tr="El-Hârezmî" data-en="Al-Khwarizmi">El-Hârezmî</strong><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Al-Khwarizmi/" target="_blank" rel="noopener noreferrer">MacTutor History of Mathematics Archive</a><a href="https://doi.org/10.47425/marifetname.vi.1859250" target="_blank" rel="noopener noreferrer">Aykut Özbayraktar, “Abbâsîlerin İlk Döneminde Bağdat’ta Etkili Olan Hârezmli Âlimler” — Marifetname (2026)</a><a href="https://dergipark.org.tr/tr/download/article-file/5583819" target="_blank" rel="noopener noreferrer">PDF (Marifetname)</a><a href="https://dergipark.org.tr/tr/download/article-file/2675733" target="_blank" rel="noopener noreferrer">PDF — Sümeyye Güneş, “İslâm Bilimini Kurumsallaştıran Bir Akademi: Beytülhikme” (2022)</a></li>
+</ul>
+</div>
+</details>
 </div>
 </main>
 
@@ -564,9 +611,10 @@ brandTitle: "Bilim Tarihi Atlası",
 brandSubtitle: "Bilginin yolculuğu · 700–1500",
 introEyebrow: "700–1500 · Bilginin yolculuğu",
 introQuestion: "İlim bulaşıcı mıdır?",
-introDescription: "Bilginin şehirler, âlimler ve yüzyıllar boyunca nasıl yayıldığını keşfedin.",
-revealAtlas: "Cevabı Gör",
+introDescription: "On âlimin izini sürerek bilginin şehirler arasında nasıl yayıldığını birlikte keşfedelim.",
+revealAtlas: "Haritayı Keşfet",
 references: "Kaynakça",
+referencesNote: "Bilim insanlarının biyografilerine dair seçili kaynaklar. Bazı tarih ve güzergâhlar kaynaklara göre değişebilir.",
 home: "Giriş",
 hint: "📱 İsme dokun & incele",
 year: "Yıl",
@@ -591,9 +639,10 @@ brandTitle: "History of Science Atlas",
 brandSubtitle: "The journey of knowledge · 700–1500",
 introEyebrow: "700–1500 · The journey of knowledge",
 introQuestion: "Is knowledge contagious?",
-introDescription: "Explore how knowledge travelled between cities, scholars, and centuries.",
-revealAtlas: "See the answer",
+introDescription: "Follow ten scholars and explore how knowledge travelled between cities.",
+revealAtlas: "Explore the Map",
 references: "References",
+referencesNote: "Selected biographies of the scholars. Some dates and routes vary between sources.",
 home: "Home",
 hint: "Tap name to explore",
 year: "Year",
@@ -1342,6 +1391,11 @@ document.getElementById("introQuestion").innerText = langTranslations[lang].intr
 document.getElementById("introDescription").innerText = langTranslations[lang].introDescription;
 document.getElementById("revealAtlasLabel").innerText = langTranslations[lang].revealAtlas;
 document.getElementById("referencesTitle").innerText = langTranslations[lang].references;
+let referenceNote = document.getElementById("referenceNote");
+if (referenceNote) referenceNote.innerText = langTranslations[lang].referencesNote;
+document.querySelectorAll("[data-reference-name]").forEach((name) => {
+name.innerText = name.dataset[lang];
+});
 document.getElementById("homeLabel").innerText = langTranslations[lang].home;
 document.getElementById("infoHint").innerText = langTranslations[lang].hint;
 document.getElementById("lblYear").innerText = langTranslations[lang].year;
