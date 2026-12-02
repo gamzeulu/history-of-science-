@@ -331,13 +331,15 @@ z-index: 2000;
 overflow-y: auto;
 color: var(--text-main);
 background:
-radial-gradient(ellipse at 50% 30%, rgba(56, 178, 165, 0.16), transparent 55%),
+linear-gradient(180deg, rgba(7, 13, 18, 0.38), rgba(7, 13, 18, 0.72)),
+url("intro-background.jpg") center / cover no-repeat,
 linear-gradient(145deg, #0b0f19, #111b26 55%, #0b0f19);
 }
 
 [data-theme="light"] .intro-screen {
 background:
-radial-gradient(ellipse at 50% 30%, rgba(15, 118, 110, 0.12), transparent 58%),
+linear-gradient(180deg, rgba(245, 248, 247, 0.56), rgba(245, 248, 247, 0.74)),
+url("intro-background.jpg") center / cover no-repeat,
 linear-gradient(145deg, #f3f6f7, #e8edf0 55%, #f8fafb);
 }
 
@@ -371,25 +373,7 @@ box-sizing: border-box;
 margin: auto;
 padding: clamp(32px, 7vw, 72px) 24px;
 text-align: center;
-border: 1px solid var(--border-glass);
-border-radius: 32px;
-background: var(--bg-glass);
-backdrop-filter: blur(20px);
--webkit-backdrop-filter: blur(20px);
-box-shadow: 0 24px 80px var(--panel-shadow);
-}
-
-.intro-emblem {
-width: 64px;
-height: 64px;
-display: grid;
-place-items: center;
-margin: 0 auto 24px;
-border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
-border-radius: 22px;
-background: color-mix(in srgb, var(--accent) 16%, transparent);
-color: var(--accent);
-font-size: 30px;
+text-shadow: 0 2px 24px rgba(0, 0, 0, 0.52);
 }
 
 .intro-eyebrow {
@@ -469,8 +453,7 @@ font-size: 11px;
 
 @media(max-width: 767px) {
 .intro-layout { width: calc(100% - 28px); padding: 14px 0; }
-.intro-hero { padding: 42px 18px; border-radius: 26px; }
-.intro-emblem { width: 54px; height: 54px; margin-bottom: 20px; border-radius: 18px; }
+.intro-hero { padding: 42px 18px; }
 .intro-description { margin: 18px auto 24px; }
 #references { padding-top: 16px; }
 }
@@ -486,12 +469,11 @@ font-size: 11px;
 </nav>
 
 <section class="intro-hero">
-<div class="intro-emblem" aria-hidden="true">✦</div>
 <p class="intro-eyebrow" id="introEyebrow">700–1500 · Bilginin yolculuğu</p>
 <h1 id="introQuestion">İlim bulaşıcı mıdır?</h1>
-<p class="intro-description" id="introDescription">Bilginin şehirler, âlimler ve yüzyıllar boyunca nasıl yayıldığını keşfedin.</p>
+<p class="intro-description" id="introDescription">On âlimin izini sürerek bilginin şehirler arasında nasıl yayıldığını birlikte keşfedelim.</p>
 <button type="button" id="revealAtlasBtn" onclick="openAtlas()">
-<span id="revealAtlasLabel">Cevabı Gör</span><span class="intro-button-arrow" aria-hidden="true">→</span>
+<span id="revealAtlasLabel">Haritayı Keşfet</span><span class="intro-button-arrow" aria-hidden="true">→</span>
 </button>
 </section>
 
@@ -564,8 +546,8 @@ brandTitle: "Bilim Tarihi Atlası",
 brandSubtitle: "Bilginin yolculuğu · 700–1500",
 introEyebrow: "700–1500 · Bilginin yolculuğu",
 introQuestion: "İlim bulaşıcı mıdır?",
-introDescription: "Bilginin şehirler, âlimler ve yüzyıllar boyunca nasıl yayıldığını keşfedin.",
-revealAtlas: "Cevabı Gör",
+introDescription: "On âlimin izini sürerek bilginin şehirler arasında nasıl yayıldığını birlikte keşfedelim.",
+revealAtlas: "Haritayı Keşfet",
 references: "Kaynakça",
 home: "Giriş",
 hint: "📱 İsme dokun & incele",
@@ -591,8 +573,8 @@ brandTitle: "History of Science Atlas",
 brandSubtitle: "The journey of knowledge · 700–1500",
 introEyebrow: "700–1500 · The journey of knowledge",
 introQuestion: "Is knowledge contagious?",
-introDescription: "Explore how knowledge travelled between cities, scholars, and centuries.",
-revealAtlas: "See the answer",
+introDescription: "Follow ten scholars and explore how knowledge travelled between cities.",
+revealAtlas: "Explore the Map",
 references: "References",
 home: "Home",
 hint: "Tap name to explore",
