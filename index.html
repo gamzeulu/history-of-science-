@@ -311,10 +311,185 @@ button { padding: 10px; font-size: 13px; }
 #togglePanel { width: 132px; }
 #activePanel { width: 142px; }
 }
+
+.intro-screen {
+position: fixed;
+inset: 0;
+z-index: 2000;
+overflow-y: auto;
+color: var(--text-main);
+background:
+radial-gradient(ellipse at 50% 30%, rgba(56, 178, 165, 0.16), transparent 55%),
+linear-gradient(145deg, #0b0f19, #111b26 55%, #0b0f19);
+}
+
+[data-theme="light"] .intro-screen {
+background:
+radial-gradient(ellipse at 50% 30%, rgba(15, 118, 110, 0.12), transparent 58%),
+linear-gradient(145deg, #f3f6f7, #e8edf0 55%, #f8fafb);
+}
+
+.intro-screen[hidden] { display: none; }
+.intro-layout {
+box-sizing: border-box;
+width: min(960px, calc(100% - 40px));
+min-height: 100vh;
+min-height: 100dvh;
+margin: 0 auto;
+padding: 24px 0 18px;
+display: flex;
+flex-direction: column;
+}
+
+.intro-topbar { display: flex; justify-content: flex-end; gap: 8px; }
+.intro-language {
+width: auto;
+padding: 8px 12px;
+border: 1px solid var(--border-glass);
+border-radius: 999px;
+background: var(--bg-glass);
+color: var(--text-main);
+font-size: 12px;
+}
+.intro-language.active { border-color: var(--accent); color: var(--accent); }
+
+.intro-hero {
+width: min(720px, 100%);
+box-sizing: border-box;
+margin: auto;
+padding: clamp(32px, 7vw, 72px) 24px;
+text-align: center;
+border: 1px solid var(--border-glass);
+border-radius: 32px;
+background: var(--bg-glass);
+backdrop-filter: blur(20px);
+-webkit-backdrop-filter: blur(20px);
+box-shadow: 0 24px 80px var(--panel-shadow);
+}
+
+.intro-emblem {
+width: 64px;
+height: 64px;
+display: grid;
+place-items: center;
+margin: 0 auto 24px;
+border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+border-radius: 22px;
+background: color-mix(in srgb, var(--accent) 16%, transparent);
+color: var(--accent);
+font-size: 30px;
+}
+
+.intro-eyebrow {
+margin: 0 0 14px;
+color: var(--accent);
+font-size: 11px;
+font-weight: 700;
+letter-spacing: 0.18em;
+text-transform: uppercase;
+}
+
+.intro-hero h1 {
+margin: 0;
+color: var(--text-main);
+font-family: Georgia, "Times New Roman", serif;
+font-size: clamp(38px, 7vw, 68px);
+font-weight: 500;
+letter-spacing: -0.045em;
+line-height: 1.08;
+}
+
+.intro-description {
+max-width: 520px;
+margin: 22px auto 30px;
+color: var(--text-content);
+font-size: clamp(15px, 2.2vw, 18px);
+line-height: 1.65;
+}
+
+#revealAtlasBtn {
+width: auto;
+min-width: 190px;
+padding: 15px 22px;
+border-radius: 999px;
+background: var(--accent);
+color: #fff;
+font-size: 15px;
+box-shadow: 0 10px 28px color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
+.intro-button-arrow { display: inline-block; margin-left: 12px; transition: transform 0.2s; }
+#revealAtlasBtn:hover .intro-button-arrow { transform: translateX(4px); }
+
+#references {
+padding-top: 20px;
+border-top: 1px solid var(--border-glass);
+}
+
+#references h2 {
+margin: 0;
+color: var(--text-muted);
+font-size: 14px;
+font-weight: 600;
+letter-spacing: 0.03em;
+}
+
+body.intro-active #map,
+body.intro-active #brandPanel,
+body.intro-active #langPanel,
+body.intro-active #togglePanel,
+body.intro-active #activePanel,
+body.intro-active #storyCard,
+body.intro-active #controlPanel {
+visibility: hidden;
+pointer-events: none;
+}
+
+#homeBtn {
+width: auto;
+margin: 0 0 10px;
+padding: 6px 9px;
+border: 1px solid var(--border-glass);
+background: transparent;
+color: var(--text-main);
+font-size: 11px;
+}
+
+@media(max-width: 767px) {
+.intro-layout { width: calc(100% - 28px); padding: 14px 0; }
+.intro-hero { padding: 42px 18px; border-radius: 26px; }
+.intro-emblem { width: 54px; height: 54px; margin-bottom: 20px; border-radius: 18px; }
+.intro-description { margin: 18px auto 24px; }
+#references { padding-top: 16px; }
+}
 </style>
 </head>
 
-<body data-theme="dark">
+<body data-theme="dark" class="intro-active">
+<main id="introScreen" class="intro-screen" aria-labelledby="introQuestion">
+<div class="intro-layout">
+<nav class="intro-topbar" aria-label="Language">
+<button type="button" class="intro-language active" id="introBtnTr" onclick="changeLanguage('tr')">TR</button>
+<button type="button" class="intro-language" id="introBtnEn" onclick="changeLanguage('en')">EN</button>
+</nav>
+
+<section class="intro-hero">
+<div class="intro-emblem" aria-hidden="true">✦</div>
+<p class="intro-eyebrow" id="introEyebrow">700–1500 · Bilginin yolculuğu</p>
+<h1 id="introQuestion">İlim bulaşıcı mıdır?</h1>
+<p class="intro-description" id="introDescription">Bilginin şehirler, âlimler ve yüzyıllar boyunca nasıl yayıldığını keşfedin.</p>
+<button type="button" id="revealAtlasBtn" onclick="openAtlas()">
+<span id="revealAtlasLabel">Cevabı Gör</span><span class="intro-button-arrow" aria-hidden="true">→</span>
+</button>
+</section>
+
+<section id="references" aria-labelledby="referencesTitle">
+<h2 id="referencesTitle">Kaynakça</h2>
+<div id="referenceContent"></div>
+</section>
+</div>
+</main>
+
 <div id="map" aria-label="Interactive historical map"></div>
 
 <div id="brandPanel" class="panel" aria-label="Interactive atlas of history of science">
@@ -331,6 +506,7 @@ button { padding: 10px; font-size: 13px; }
 </div>
 
 <div id="togglePanel" class="panel" role="region" aria-label="Filters">
+<button type="button" id="homeBtn" hidden onclick="showIntro()">← <span id="homeLabel">Giriş</span></button>
 <b id="lblFilter">Filtrele</b>
 <div id="checkboxes"></div>
 </div>
@@ -374,6 +550,12 @@ filter: "Filtrele",
 scholars: "Bilim İnsanları",
 brandTitle: "Bilim Tarihi Atlası",
 brandSubtitle: "Bilginin yolculuğu · 700–1500",
+introEyebrow: "700–1500 · Bilginin yolculuğu",
+introQuestion: "İlim bulaşıcı mıdır?",
+introDescription: "Bilginin şehirler, âlimler ve yüzyıllar boyunca nasıl yayıldığını keşfedin.",
+revealAtlas: "Cevabı Gör",
+references: "Kaynakça",
+home: "Giriş",
 hint: "📱 İsme dokun & incele",
 year: "Yıl",
 timelineNote: "Bazı tarihler ve güzergâhlar kaynaklara göre yaklaşık veya ihtilaflıdır.",
@@ -395,6 +577,12 @@ filter: "Filter",
 scholars: "Scholars",
 brandTitle: "History of Science Atlas",
 brandSubtitle: "The journey of knowledge · 700–1500",
+introEyebrow: "700–1500 · The journey of knowledge",
+introQuestion: "Is knowledge contagious?",
+introDescription: "Explore how knowledge travelled between cities, scholars, and centuries.",
+revealAtlas: "See the answer",
+references: "References",
+home: "Home",
 hint: "Tap name to explore",
 year: "Year",
 timelineNote: "Some dates and routes are approximate or disputed across sources.",
@@ -1087,6 +1275,11 @@ pausePlayback();
 return;
 }
 
+if (currentYear >= 1500) {
+currentYear = 700;
+updateYear(currentYear);
+}
+
 playing = true;
 let btn = document.getElementById("playBtn");
 
@@ -1120,13 +1313,22 @@ currentLang = lang;
 
 document.getElementById("btnTr").classList.remove("active");
 document.getElementById("btnEn").classList.remove("active");
+document.getElementById("introBtnTr").classList.remove("active");
+document.getElementById("introBtnEn").classList.remove("active");
 if (lang === 'tr') document.getElementById("btnTr").classList.add("active");
 else document.getElementById("btnEn").classList.add("active");
+document.getElementById(lang === 'tr' ? "introBtnTr" : "introBtnEn").classList.add("active");
 
 document.getElementById("lblFilter").innerText = langTranslations[lang].filter;
 document.getElementById("lblScholars").innerText = langTranslations[lang].scholars;
 document.getElementById("brandTitle").innerText = langTranslations[lang].brandTitle;
 document.getElementById("brandSubtitle").innerText = langTranslations[lang].brandSubtitle;
+document.getElementById("introEyebrow").innerText = langTranslations[lang].introEyebrow;
+document.getElementById("introQuestion").innerText = langTranslations[lang].introQuestion;
+document.getElementById("introDescription").innerText = langTranslations[lang].introDescription;
+document.getElementById("revealAtlasLabel").innerText = langTranslations[lang].revealAtlas;
+document.getElementById("referencesTitle").innerText = langTranslations[lang].references;
+document.getElementById("homeLabel").innerText = langTranslations[lang].home;
 document.getElementById("infoHint").innerText = langTranslations[lang].hint;
 document.getElementById("lblYear").innerText = langTranslations[lang].year;
 document.getElementById("timelineNote").innerText = langTranslations[lang].timelineNote;
@@ -1139,6 +1341,22 @@ btn.innerText = playing ? langTranslations[lang].pause : langTranslations[lang].
 buildUI();
 drawSharedCities();
 updateYear(currentYear);
+}
+
+function openAtlas() {
+document.getElementById("introScreen").hidden = true;
+document.getElementById("homeBtn").hidden = false;
+document.body.classList.remove("intro-active");
+updateYear(1500);
+setTimeout(() => map.invalidateSize(), 50);
+}
+
+function showIntro() {
+if (playing) pausePlayback();
+closeStoryCard();
+document.getElementById("homeBtn").hidden = true;
+document.getElementById("introScreen").hidden = false;
+document.body.classList.add("intro-active");
 }
 
 let panels = document.querySelectorAll('.panel, #storyCard, #langPanel');
