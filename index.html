@@ -629,9 +629,71 @@ const mapRenderer = L.canvas({ padding: 0.5 });
 let map = L.map("map", {
 tap: false,
 zoomControl: false,
+doubleClickZoom: false,
 bounceAtZoomLimits: true,
 renderer: mapRenderer
 }).setView([34, 43], 4);
+
+let lastTouchTap = null;
+let touchStart = null;
+let lastTouchZoomAt = 0;
+const mapContainer = map.getContainer();
+
+function zoomAtMapPoint(containerPoint) {
+map.setZoomAround(containerPoint, map.getZoom() + 1, { animate: true });
+}
+
+map.on('dblclick', (event) => {
+if (Date.now() - lastTouchZoomAt < 500) return;
+zoomAtMapPoint(event.containerPoint);
+});
+
+mapContainer.addEventListener('touchstart', (event) => {
+if (event.touches.length !== 1) {
+touchStart = null;
+lastTouchTap = null;
+return;
+}
+
+const touch = event.touches[0];
+touchStart = { x: touch.clientX, y: touch.clientY, time: Date.now() };
+}, { passive: true });
+
+mapContainer.addEventListener('touchend', (event) => {
+if (!touchStart || event.changedTouches.length !== 1 || event.touches.length !== 0) {
+touchStart = null;
+return;
+}
+
+const touch = event.changedTouches[0];
+const dx = touch.clientX - touchStart.x;
+const dy = touch.clientY - touchStart.y;
+const duration = Date.now() - touchStart.time;
+touchStart = null;
+
+if (duration > 350 || dx * dx + dy * dy > 256 ||
+event.target.closest('.leaflet-marker-icon, .leaflet-interactive, .leaflet-control')) {
+lastTouchTap = null;
+return;
+}
+
+const point = L.point(touch.clientX, touch.clientY);
+if (lastTouchTap &&
+Date.now() - lastTouchTap.time <= 350 &&
+point.distanceTo(lastTouchTap.point) <= 36) {
+lastTouchZoomAt = Date.now();
+lastTouchTap = null;
+zoomAtMapPoint(map.mouseEventToContainerPoint({ clientX: touch.clientX, clientY: touch.clientY }));
+return;
+}
+
+lastTouchTap = { time: Date.now(), point };
+}, { passive: true });
+
+mapContainer.addEventListener('touchcancel', () => {
+touchStart = null;
+lastTouchTap = null;
+}, { passive: true });
 
 L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {
 maxZoom: 19,
