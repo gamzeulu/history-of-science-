@@ -671,6 +671,8 @@ document.getElementById("storyCard").setAttribute("aria-hidden", "true");
 function selectScholar(index) {
 if (!scholars[index].visibility || currentYear < scholars[index].start) return;
 
+if (playing) pausePlayback();
+
 if (selectedScholarIndex === null) {
   preSelectionState = {
     center: map.getCenter(),
@@ -741,15 +743,11 @@ document.getElementById("yearSlider").value = y;
 
 let listHtml = "";
 
-scholarCluster.clearLayers();
-
 scholars.forEach((s, idx) => {
 if (!s.visibility || y < s.start) {
 s.poly.setLatLngs([]);
 if (map.hasLayer(s.poly)) map.removeLayer(s.poly);
-if (map.hasLayer(s.marker)) {
-try { scholarCluster.removeLayer(s.marker); } catch(e){}
-}
+if (scholarCluster.hasLayer(s.marker)) scholarCluster.removeLayer(s.marker);
 return;
 }
 
@@ -777,41 +775,32 @@ s.marker.setLatLng(currentStation.pos);
 const tooltipText = `${(currentLang==='en'?s.nameEn:s.name)} — ${(currentLang==='en'?(currentStation.cityEn||currentStation.city):currentStation.city)} (${currentStation.year})`;
 s.marker.setTooltipContent(tooltipText);
 
-setTimeout(()=>{ 
-if (s.marker.getElement) {
-const el = s.marker.getElement();
-if (el) {
-el.setAttribute('role','button');
-el.setAttribute('tabindex','0');
-el.setAttribute('aria-label', tooltipText);
-el.addEventListener('keydown', (ev) => { if(ev.key==='Enter' || ev.key===' ') selectScholar(idx); });
-}
-}
-}, 50);
-
-scholarCluster.addLayer(s.marker);
+if (!scholarCluster.hasLayer(s.marker)) scholarCluster.addLayer(s.marker);
 
 if (isSelected) openScholarCard(idx, currentStation);
 } else {
 s.poly.setLatLngs([]);
 if (map.hasLayer(s.poly)) map.removeLayer(s.poly);
-try { scholarCluster.removeLayer(s.marker); } catch(e){}
+if (scholarCluster.hasLayer(s.marker)) scholarCluster.removeLayer(s.marker);
 }
 });
 
-document.getElementById("activeList").innerHTML =
-listHtml || `<li>${langTranslations[currentLang].noScholar}</li>`;
+const activeList = document.getElementById("activeList");
+const nextListHtml = listHtml || `<li>${langTranslations[currentLang].noScholar}</li>`;
+if (activeList.dataset.rendered !== nextListHtml) {
+activeList.innerHTML = nextListHtml;
+activeList.dataset.rendered = nextListHtml;
+}
 }
 
 function togglePlay(){
-playing = !playing;
-let btn = document.getElementById("playBtn");
-
-if(!playing){
-if(timer) clearInterval(timer);
-btn.innerText = langTranslations[currentLang].play;
+if (playing) {
+pausePlayback();
 return;
 }
+
+playing = true;
+let btn = document.getElementById("playBtn");
 
 btn.innerText = langTranslations[currentLang].pause;
 unselectScholar();
@@ -829,6 +818,13 @@ return;
 currentYear++;
 updateYear(currentYear);
 }, 65);
+}
+
+function pausePlayback() {
+if (timer) clearInterval(timer);
+timer = null;
+playing = false;
+document.getElementById("playBtn").innerText = langTranslations[currentLang].play;
 }
 
 function changeLanguage(lang) {
