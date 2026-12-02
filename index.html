@@ -299,7 +299,13 @@ border: 2px solid #fff;
 #activePanel { top: 66px; right: 10px; width: 155px; max-height: 35vh; }
 #langPanel { top: 12px; right: 10px; gap: 5px; }
 .lang-btn { padding: 6px 8px; font-size: 11px; }
-#controlPanel { bottom: 15px; width: 92%; padding: 12px; }
+#controlPanel {
+bottom: 15px;
+left: calc((100% - 54px) / 2);
+transform: translateX(-50%);
+width: min(420px, calc(100% - 68px));
+padding: 12px;
+}
 #storyCard { max-height: 38vh; }
 #storyCard.active { bottom: 165px; width: 92%; z-index: 1005; }
 button { padding: 10px; font-size: 13px; }
@@ -627,6 +633,7 @@ attribution: 'Sources: <a href="https://www.arcgis.com/home/item.html?id=3b93337
 }).addTo(map);
 
 let currentYear = 700;
+const PLAYBACK_INTERVAL_MS = 150;
 let playing = false;
 let timer = null;
 let selectedScholarIndex = null;
@@ -1297,7 +1304,7 @@ return;
 }
 currentYear++;
 updateYear(currentYear);
-}, 65);
+}, PLAYBACK_INTERVAL_MS);
 }
 
 function pausePlayback() {
