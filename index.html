@@ -422,13 +422,39 @@ padding-top: 20px;
 border-top: 1px solid var(--border-glass);
 }
 
-#references h2 {
+#references summary {
 margin: 0;
 color: var(--text-muted);
 font-size: 14px;
 font-weight: 600;
 letter-spacing: 0.03em;
+cursor: pointer;
+list-style: none;
 }
+
+#references summary::-webkit-details-marker { display: none; }
+#references summary::after {
+content: "+";
+float: right;
+color: var(--accent);
+font-size: 18px;
+line-height: 1;
+}
+#references[open] summary::after { content: "−"; }
+
+#referenceContent {
+display: grid;
+gap: 8px;
+padding-top: 10px;
+color: var(--text-content);
+font-size: 13px;
+line-height: 1.6;
+}
+
+#referenceContent p { margin: 0; }
+#referenceContent a { color: var(--accent); }
+
+#referenceNote { color: var(--text-muted); }
 
 body.intro-active #map,
 body.intro-active #brandPanel,
@@ -477,10 +503,12 @@ font-size: 11px;
 </button>
 </section>
 
-<section id="references" aria-labelledby="referencesTitle">
-<h2 id="referencesTitle">Kaynakça</h2>
-<div id="referenceContent"></div>
-</section>
+<details id="references">
+<summary id="referencesTitle">Kaynakça</summary>
+<div id="referenceContent">
+<p id="referenceNote">Kaynakları gönderdikçe buraya ekleyebiliriz.</p>
+</div>
+</details>
 </div>
 </main>
 
@@ -549,6 +577,7 @@ introQuestion: "İlim bulaşıcı mıdır?",
 introDescription: "On âlimin izini sürerek bilginin şehirler arasında nasıl yayıldığını birlikte keşfedelim.",
 revealAtlas: "Haritayı Keşfet",
 references: "Kaynakça",
+referencesNote: "Kaynakları gönderdikçe buraya ekleyebiliriz.",
 home: "Giriş",
 hint: "📱 İsme dokun & incele",
 year: "Yıl",
@@ -576,6 +605,7 @@ introQuestion: "Is knowledge contagious?",
 introDescription: "Follow ten scholars and explore how knowledge travelled between cities.",
 revealAtlas: "Explore the Map",
 references: "References",
+referencesNote: "We can add your sources here as you send them.",
 home: "Home",
 hint: "Tap name to explore",
 year: "Year",
@@ -1324,6 +1354,8 @@ document.getElementById("introQuestion").innerText = langTranslations[lang].intr
 document.getElementById("introDescription").innerText = langTranslations[lang].introDescription;
 document.getElementById("revealAtlasLabel").innerText = langTranslations[lang].revealAtlas;
 document.getElementById("referencesTitle").innerText = langTranslations[lang].references;
+let referenceNote = document.getElementById("referenceNote");
+if (referenceNote) referenceNote.innerText = langTranslations[lang].referencesNote;
 document.getElementById("homeLabel").innerText = langTranslations[lang].home;
 document.getElementById("infoHint").innerText = langTranslations[lang].hint;
 document.getElementById("lblYear").innerText = langTranslations[lang].year;
