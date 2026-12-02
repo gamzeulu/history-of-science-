@@ -10,29 +10,30 @@
 <style>
 :root {
 --bg-main: #0b0f19;
---bg-glass: rgba(20, 24, 33, 0.85);
---bg-card: rgba(15, 22, 36, 0.95);
---border-glass: rgba(255, 255, 255, 0.08);
+--bg-glass: rgba(17, 24, 39, 0.9);
+--bg-card: rgba(15, 23, 42, 0.97);
+--border-glass: rgba(255, 255, 255, 0.12);
 --text-main: #f3f4f6;
 --text-muted: #9ca3af;
 --text-content: #cbd5e1;
---accent: #3b82f6;
---btn-bg: #fff;
---btn-text: #000;
+--accent: #38b2a5;
+--btn-bg: #38b2a5;
+--btn-text: #062b2a;
 --panel-shadow: rgba(0, 0, 0, 0.4);
 }
 
 [data-theme="light"] {
---bg-main: #f4f6f9;
---bg-glass: rgba(255, 255, 255, 0.85);
+--bg-main: #e8edf0;
+--bg-glass: rgba(255, 255, 255, 0.92);
 --bg-card: rgba(255, 255, 255, 0.98);
---border-glass: rgba(0, 0, 0, 0.08);
---text-main: #1e293b;
---text-muted: #64748b;
---text-content: #334155;
---btn-bg: #1e293b;
+--border-glass: rgba(15, 23, 42, 0.1);
+--text-main: #17212b;
+--text-muted: #637381;
+--text-content: #354653;
+--accent: #0f766e;
+--btn-bg: #0f766e;
 --btn-text: #fff;
---panel-shadow: rgba(0, 0, 0, 0.1);
+--panel-shadow: rgba(15, 23, 42, 0.14);
 }
 
 html, body {
@@ -52,19 +53,51 @@ z-index: 1;
 background: var(--bg-main);
 }
 
+#brandPanel {
+position: absolute;
+top: 16px;
+left: 50%;
+transform: translateX(-50%);
+z-index: 1001;
+display: flex;
+align-items: center;
+gap: 10px;
+padding: 10px 16px;
+border-radius: 16px;
+white-space: nowrap;
+pointer-events: none;
+}
+
+.brand-mark {
+width: 36px;
+height: 36px;
+display: grid;
+place-items: center;
+border-radius: 12px;
+background: var(--accent);
+color: #fff;
+font-size: 19px;
+font-weight: 700;
+}
+
+.brand-copy { display: flex; flex-direction: column; gap: 2px; }
+.brand-copy strong { color: var(--text-main); font-size: 14px; letter-spacing: 0.01em; }
+.brand-copy small { color: var(--text-muted); font-size: 10px; }
+
 [data-theme="dark"] .leaflet-tile {
 filter: invert(100%) hue-rotate(180deg) brightness(90%) contrast(85%);
 }
 
 .panel {
 position: absolute;
+box-sizing: border-box;
 background: var(--bg-glass);
-backdrop-filter: blur(12px);
--webkit-backdrop-filter: blur(12px);
+backdrop-filter: blur(18px) saturate(135%);
+-webkit-backdrop-filter: blur(18px) saturate(135%);
 border: 1px solid var(--border-glass);
-padding: 14px;
-border-radius: 14px;
-box-shadow: 0 10px 30px var(--panel-shadow);
+padding: 16px;
+border-radius: 18px;
+box-shadow: 0 14px 36px var(--panel-shadow);
 z-index: 1000;
 font-size: 13px;
 color: var(--text-main);
@@ -74,14 +107,13 @@ overflow-y: auto;
 transition: background 0.3s, border 0.3s, color 0.3s, box-shadow 0.3s;
 }
 
-#togglePanel { top: 20px; left: 20px; width: 180px; }
-#activePanel { top: 20px; right: 20px; width: 210px; }
+#togglePanel { top: 82px; left: 20px; width: 190px; }
+#activePanel { top: 82px; right: 20px; width: 220px; }
 
 #langPanel {
 position: absolute;
 top: 20px;
-left: 50%;
-transform: translateX(-50%);
+right: 20px;
 z-index: 1003;
 display: flex;
 gap: 10px;
@@ -99,17 +131,19 @@ color: var(--text-main);
 backdrop-filter: blur(8px);
 transition: all 0.2s;
 }
+.lang-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
 .lang-btn.active {
 background: var(--accent);
 color: #fff;
 border-color: var(--accent);
+box-shadow: 0 4px 14px color-mix(in srgb, var(--accent) 32%, transparent);
 }
 
 #controlPanel {
 position: absolute;
 bottom: 30px; left: 50%; transform: translateX(-50%);
 width: 85%; max-width: 420px; text-align: center; max-height: none;
-padding: 16px; border-radius: 16px;
+padding: 16px 18px; border-radius: 20px;
 z-index: 1001;
 }
 
@@ -123,7 +157,7 @@ backdrop-filter: blur(16px);
 border: 1px solid var(--border-glass);
 color: var(--text-main);
 border-radius: 20px;
-box-shadow: 0 15px 40px var(--panel-shadow);
+box-shadow: 0 18px 48px var(--panel-shadow);
 z-index: 1002;
 transition: bottom 0.5s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s, border 0.3s, color 0.3s;
 padding: 20px;
@@ -169,6 +203,7 @@ padding: 10px 12px; border: 0; background: var(--btn-bg); color: var(--btn-text)
 border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 14px;
 width: 100%; -webkit-appearance: none; transition: all 0.2s;
 }
+button:hover { filter: brightness(1.08); box-shadow: 0 6px 18px var(--panel-shadow); }
 button:active { transform: scale(0.98); opacity: 0.9; }
 
 input[type="range"] {
@@ -256,19 +291,39 @@ border: 2px solid #fff;
 
 @media(max-width: 767px) {
 .panel { font-size: 11px; padding: 10px; }
-#togglePanel { top: 75px; left: 10px; width: 140px; max-height: 25vh; }
-#activePanel { top: 75px; right: 10px; width: 150px; max-height: 35vh; }
-#langPanel { top: 15px; }
+#brandPanel { top: 10px; left: 10px; transform: none; padding: 7px 9px; gap: 7px; }
+.brand-mark { width: 32px; height: 32px; border-radius: 10px; }
+.brand-copy strong { font-size: 12px; }
+.brand-copy small { font-size: 9px; }
+#togglePanel { top: 66px; left: 10px; width: 145px; max-height: 25vh; }
+#activePanel { top: 66px; right: 10px; width: 155px; max-height: 35vh; }
+#langPanel { top: 12px; right: 10px; gap: 5px; }
+.lang-btn { padding: 6px 8px; font-size: 11px; }
 #controlPanel { bottom: 15px; width: 92%; padding: 12px; }
 #storyCard { max-height: 38vh; }
 #storyCard.active { bottom: 165px; width: 92%; z-index: 1005; }
 button { padding: 10px; font-size: 13px; }
+}
+
+@media(max-width: 380px) {
+.brand-copy small { display: none; }
+.brand-copy strong { font-size: 11px; }
+#togglePanel { width: 132px; }
+#activePanel { width: 142px; }
 }
 </style>
 </head>
 
 <body data-theme="dark">
 <div id="map" aria-label="Interactive historical map"></div>
+
+<div id="brandPanel" class="panel" aria-label="Interactive atlas of history of science">
+<span class="brand-mark" aria-hidden="true">✦</span>
+<span class="brand-copy">
+<strong id="brandTitle">Bilim Tarihi Atlası</strong>
+<small id="brandSubtitle">Bilginin yolculuğu · 700–1500</small>
+</span>
+</div>
 
 <div id="langPanel">
 <button class="lang-btn active" id="btnTr" onclick="changeLanguage('tr')">TR 🇹🇷</button>
@@ -317,6 +372,8 @@ const langTranslations = {
 tr: {
 filter: "Filtrele",
 scholars: "Bilim İnsanları",
+brandTitle: "Bilim Tarihi Atlası",
+brandSubtitle: "Bilginin yolculuğu · 700–1500",
 hint: "📱 İsme dokun & incele",
 year: "Yıl",
 timelineNote: "Bazı tarihler ve güzergâhlar kaynaklara göre yaklaşık veya ihtilaflıdır.",
@@ -336,6 +393,8 @@ lightTheme: "☀️ Aydınlık Mod"
 en: {
 filter: "Filter",
 scholars: "Scholars",
+brandTitle: "History of Science Atlas",
+brandSubtitle: "The journey of knowledge · 700–1500",
 hint: "Tap name to explore",
 year: "Year",
 timelineNote: "Some dates and routes are approximate or disputed across sources.",
@@ -1066,6 +1125,8 @@ else document.getElementById("btnEn").classList.add("active");
 
 document.getElementById("lblFilter").innerText = langTranslations[lang].filter;
 document.getElementById("lblScholars").innerText = langTranslations[lang].scholars;
+document.getElementById("brandTitle").innerText = langTranslations[lang].brandTitle;
+document.getElementById("brandSubtitle").innerText = langTranslations[lang].brandSubtitle;
 document.getElementById("infoHint").innerText = langTranslations[lang].hint;
 document.getElementById("lblYear").innerText = langTranslations[lang].year;
 document.getElementById("timelineNote").innerText = langTranslations[lang].timelineNote;
