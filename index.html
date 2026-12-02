@@ -154,6 +154,8 @@ padding-bottom: 6px; font-weight: 600; letter-spacing: 0.5px;
 #storyCard h3 { font-size: 18px; padding-right: 25px; border-bottom: none; margin-bottom: 4px; }
 #storyContent { font-size: 14px; color: var(--text-content); line-height: 1.6; transition: color 0.3s; }
 
+#timelineNote { display: block; margin: 4px 0 8px; color: var(--text-muted); font-size: 10px; line-height: 1.35; }
+
 #activeList { padding-left: 0; margin: 0; list-style-type: none; max-height: 55vh; overflow:auto; }
 #activeList li {
 margin-bottom: 4px; cursor: pointer; padding: 8px; border-radius: 8px;
@@ -294,6 +296,7 @@ button { padding: 10px; font-size: 13px; }
 <div id="controlPanel" class="panel" role="region" aria-label="Controls">
 <b style="font-size: 15px;"><span id="lblYear">Yıl</span>: <span id="yearLabel" style="color: var(--accent);">700</span></b>
 <input type="range" min="700" max="1500" value="700" id="yearSlider" aria-label="Year slider">
+<small id="timelineNote">Bazı tarihler ve güzergâhlar kaynaklara göre yaklaşık veya ihtilaflıdır.</small>
 <button id="playBtn" onclick="togglePlay()">▶ Oynat</button>
 
 <div id="exportControls">
@@ -316,6 +319,7 @@ filter: "Filtrele",
 scholars: "Bilim İnsanları",
 hint: "📱 İsme dokun & incele",
 year: "Yıl",
+timelineNote: "Bazı tarihler ve güzergâhlar kaynaklara göre yaklaşık veya ihtilaflıdır.",
 play: "▶ Oynat",
 pause: "⏸ Durdur",
 replay: "▶ Yeniden Başlat",
@@ -334,6 +338,7 @@ filter: "Filter",
 scholars: "Scholars",
 hint: "Tap name to explore",
 year: "Year",
+timelineNote: "Some dates and routes are approximate or disputed across sources.",
 play: "▶ Play",
 pause: "⏸ Pause",
 replay: "▶ Replay",
@@ -392,48 +397,148 @@ timeline: [
 story: "Horasan'ın Tus şehrinde doğdu. Eczacı olan babasından maddelerin gizemini öğrendi, gençlik yıllarında ilk felsefi eğitimlerini burada aldı.",
 storyEn: "Born in Tus, Khorasan. He learned the mystery of substances from his pharmacist father and received his first philosophical education here in his youth."
 },
+{ year: 730, city: "Yemen", cityEn: "Yemen", pos: [15.3694, 44.1910],
+story: "Bazı kaynaklara göre babasının ölümünden sonra ailesiyle birlikte Yemen'e gitti; hayatının bu dönemine ait tarihler kesin değildir.",
+storyEn: "According to some accounts, he travelled to Yemen with his family after his father's death; dates for this period are uncertain."
+},
+{ year: 740, city: "Kûfe", cityEn: "Kufa", pos: [32.0300, 44.4009],
+story: "Ailesiyle Kûfe'ye döndü ve Ca'fer es-Sâdık'tan ders aldı.",
+storyEn: "Returned with his family to Kufa, where he studied with Ja'far al-Sadiq."
+},
 { year: 780, city: "Bağdat", cityEn: "Baghdad", pos: ortakSehirler["Bağdat"].pos,
-story: "Halife Harun Reşid'in davetiyle Bağdat sarayına katıldı. Saray eczacılığını yönetirken 'Kitab el-Kimya' eserini yazarak tıp ve metalurji alanında çığır açtı.",
-storyEn: "Joined the Baghdad court at Caliph Harun al-Rashid's invitation. While managing the palace pharmacy, he wrote 'Kitab al-Kimya', revolutionizing medicine and metallurgy."
+story: "Bir süre Bağdat'ta Bermekîler himayesinde çalıştı. Kaynaklarda Irak, Suriye, Mısır ve Hindistan'a seyahat ettiğine dair anlatılar bulunur.",
+storyEn: "Worked for a time in Baghdad under Barmakid patronage. Accounts describe travels in Iraq, Syria, Egypt, and India."
+},
+{ year: 800, city: "Şam", cityEn: "Damascus", pos: [33.5138, 36.2765],
+story: "Hayatına ilişkin anlatılarda Suriye'ye yaptığı seyahatlerden söz edilir; seyahatlerin kesin tarihleri bilinmemektedir.",
+storyEn: "Accounts of his life mention travels in Syria; their exact dates are unknown."
+},
+{ year: 805, city: "Kahire", cityEn: "Cairo", pos: ortakSehirler["Kahire"].pos,
+story: "Bazı biyografik anlatılar Mısır ve Hindistan'a seyahatlerinden söz eder; bu yolculukların tarihleri kesin değildir.",
+storyEn: "Some biographical accounts describe travels to Egypt and India, though their dates are uncertain."
+},
+{ year: 810, city: "Hindistan", cityEn: "India", pos: [28.6139, 77.2090],
+story: "Hindistan'a yaptığı seyahat, biyografik anlatılarda geçer; tarih ve güzergâh kesin değildir.",
+storyEn: "Biographical accounts mention a journey to India, but its date and route are uncertain."
+},
+{ year: 815, city: "Tus", pos: ortakSehirler["Tus"].pos,
+story: "Yaygın kabul gören tarihlendirmeye göre Tûs'ta vefat etti.",
+storyEn: "According to a commonly cited chronology, he died in Tus."
 }
 ]
 },
 {
 name: "İbn Sina", nameEn: "Avicenna (Ibn Sina)", color: "#3b82f6", start: 980, visibility: true,
 timeline: [
-{ year: 1000, city: "Harezm", cityEn: "Khwarazm", pos: ortakSehirler["Harezm"].pos,
-story: "Siyasi kargaşalar sonucu Harezm bölgesine geçti. Burada diğer büyük deha el-Biruni ile tanışarak evrenin yapısı üzerine ortak bilimsel mektuplaşmalar yaptı.",
-storyEn: "Moved to the Khwarazm region due to political turmoil. Here he met the great polymath al-Biruni and exchanged key scientific letters on the structure of the universe."
+{ year: 980, city: "Efşene", cityEn: "Afshana", pos: [39.7694, 64.4292],
+story: "Buhara yakınlarındaki Efşene'de doğdu.",
+storyEn: "Born in Afshana, near Bukhara."
 },
-{ year: 1010, city: "Rey", cityEn: "Rayy", pos: ortakSehirler["Rey"].pos,
-story: "Savaşlar yüzünden Rey şehrine sığındı. Büveyhi hanedanının sarayında başhekimlik yaparken, tıp dünyasını asırlarca yönetecek 'El-Kanun fi't-Tıbb' kitabına başladı.",
-storyEn: "Fled to Rayy due to conflicts. Serving as chief physician in the Buyid dynasty's court, he began 'The Canon of Medicine', which governed global medicine for centuries."
+{ year: 1001, city: "Gürgenç", cityEn: "Gurganj", pos: [42.3270, 59.1540],
+story: "Harezm'deki Gürgenç'e gitti; burada El-Bîrûnî ile tanışıp ilmî konularda yazıştı.",
+storyEn: "Travelled to Gurganj in Khwarazm, where he met al-Biruni and corresponded with him on scholarly subjects."
+},
+{ year: 1008, city: "Cürcân", cityEn: "Gorgan", pos: [36.8390, 54.4348],
+story: "Gazneli Mahmud'un baskısından kaçarak Cürcân'a gitti ve burada ders verdi.",
+storyEn: "Fleeing pressure from Mahmud of Ghazni, he travelled to Gorgan and taught there."
+},
+{ year: 1014, city: "Rey", cityEn: "Rayy", pos: ortakSehirler["Rey"].pos,
+story: "Rey'e geçti ve tıp pratiği yaptı.",
+storyEn: "Moved to Rayy and practised medicine."
+},
+{ year: 1022, city: "Kazvin", cityEn: "Qazvin", pos: [36.2688, 50.0041],
+story: "Hemedan'a geçmeden önce Kazvin üzerinden ilerledi.",
+storyEn: "Travelled via Qazvin before continuing to Hamadan."
+},
+{ year: 1023, city: "Hemedan", cityEn: "Hamadan", pos: [34.7992, 48.5150],
+story: "Kazvin üzerinden Hemedan'a gitti; vezirlik yaptı ve bir süre hapsedildi.",
+storyEn: "Travelled via Qazvin to Hamadan, where he served as vizier and was imprisoned for a time."
+},
+{ year: 1023, city: "İsfahan", cityEn: "Isfahan", pos: [32.6546, 51.6680],
+story: "Hemedan'dan İsfahan'a kaçtı; burada uzun yıllar eserlerini yazdı.",
+storyEn: "Escaped from Hamadan to Isfahan, where he spent many years writing."
+},
+{ year: 1037, city: "Hemedan", cityEn: "Hamadan", pos: [34.7992, 48.5150],
+story: "Hemedan'a döndü ve burada vefat etti.",
+storyEn: "Returned to Hamadan, where he died."
 }
 ]
 },
 {
 name: "El-Biruni", nameEn: "Al-Biruni", color: "#ef4444", start: 973, visibility: true,
 timeline: [
-{ year: 973, city: "Harezm", cityEn: "Khwarazm", pos: ortakSehirler["Harezm"].pos,
-story: "Harezm'de doğdu. Erken yaşta matematik ve coğrafya çalıştı. Dünya'nın çapını hesaplayabilmek için ilk küresel geometri modellerini burada geliştirdi.",
-storyEn: "Born in Khwarazm. Studying math and geography at an early age, he developed the first spherical geometry models here to calculate Earth's circumference."
+{ year: 973, city: "Kâs", cityEn: "Kath", pos: [41.2110, 61.0827],
+story: "Harezm'in Kâs şehrinde doğdu; matematik ve coğrafya üzerine çalıştı.",
+storyEn: "Born in Kath in Khwarazm; he studied mathematics and geography."
 },
-{ year: 1010, city: "Rey", cityEn: "Rayy", pos: ortakSehirler["Rey"].pos,
-story: "İbn Sina ile bilimsel temaslarda bulunmak üzere Rey havzasına uğradı ve gökbilim ölçümlerini burada genişletti.",
-storyEn: "Visited Rayy region to conduct astronomical observations and collaborate with contemporary scholars."
+{ year: 995, city: "Rey", cityEn: "Rayy", pos: ortakSehirler["Rey"].pos,
+story: "Harezm'deki karışıklıkların ardından Rey'e gitti.",
+storyEn: "Travelled to Rayy amid political turmoil in Khwarazm."
+},
+{ year: 997, city: "Cürcân", cityEn: "Gorgan", pos: [36.8390, 54.4348],
+story: "Cürcân'a yerleşti ve ilk büyük eserlerinden birini yazdı.",
+storyEn: "Settled in Gorgan, where he wrote one of his first major works."
+},
+{ year: 1004, city: "Harezm", cityEn: "Khwarazm", pos: ortakSehirler["Harezm"].pos,
+story: "Harezm'e döndü; burada İbn Sînâ ile tanıştı ve ilmî yazışmalarını sürdürdü.",
+storyEn: "Returned to Khwarazm, where he met Avicenna and continued scholarly correspondence."
+},
+{ year: 1017, city: "Gazne", cityEn: "Ghazni", pos: [33.5451, 68.4170],
+story: "Gazneli Mahmud'un Harezm'i almasının ardından Gazne'ye geçti. Hindistan seferlerine katıldı ve Sanskritçe öğrendi.",
+storyEn: "Moved to Ghazni after Mahmud of Ghazni took Khwarazm. He joined expeditions to India and learned Sanskrit."
+},
+{ year: 1030, city: "Horasan", cityEn: "Khorasan", pos: [36.0000, 64.0000],
+story: "Hindistan üzerine eserini tamamladı.",
+storyEn: "Completed his major work on India."
+},
+{ year: 1061, city: "Gazne", cityEn: "Ghazni", pos: [33.5451, 68.4170],
+story: "Gazne'de vefat etti.",
+storyEn: "Died in Ghazni."
 }
 ]
 },
 {
 name: "İbn Haldun", nameEn: "Ibn Khaldun", color: "#10b981", start: 1332, visibility: true,
 timeline: [
-{ year: 1360, city: "Fes", cityEn: "Fez", pos: ortakSehirler["Fes"].pos,
-story: "Fas Sultanlığı bünyesindeki bilim merkezi Fes şehrinde üst düzey devlet görevlisi oldu. Saray içindeki entrikalara şahit olması, devletlerin yükseliş ve çöküş yasalarını anlamasını sağladı.",
-storyEn: "Appointed as high royal official in the scientific hub of Fez. Witnessing court intrigues helped him devise his laws of the rise and fall of civilizations."
+{ year: 1332, city: "Tunus", cityEn: "Tunis", pos: [36.8065, 10.1815],
+story: "Tunus'ta doğdu.",
+storyEn: "Born in Tunis."
+},
+{ year: 1352, city: "Fes", cityEn: "Fez", pos: ortakSehirler["Fes"].pos,
+story: "Fas'ta devlet görevlerinde bulundu.",
+storyEn: "Held government posts in Morocco."
+},
+{ year: 1363, city: "Gırnata", cityEn: "Granada", pos: [37.1773, -3.5986],
+story: "Endülüs'e giderek Gırnata'da bulundu.",
+storyEn: "Travelled to al-Andalus and stayed in Granada."
+},
+{ year: 1365, city: "Bicâye", cityEn: "Béjaïa", pos: [36.7509, 5.0567],
+story: "Bicâye'de emirlik yönetiminde görev aldı.",
+storyEn: "Served in the administration of the emirate of Béjaïa."
+},
+{ year: 1374, city: "Gırnata", cityEn: "Granada", pos: [37.1773, -3.5986],
+story: "İkinci kez Endülüs'e gitti.",
+storyEn: "Returned to al-Andalus for a second visit."
+},
+{ year: 1375, city: "İbn Selâme Kalesi", cityEn: "Ibn Salama Castle", pos: [35.4320, 1.0450],
+story: "İbn Selâme Kalesi'nde inzivaya çekildi ve Mukaddime'nin ilk taslağını tamamladı.",
+storyEn: "Retreated to Ibn Salama Castle, where he completed the first draft of the Muqaddimah."
+},
+{ year: 1379, city: "Tunus", cityEn: "Tunis", pos: [36.8065, 10.1815],
+story: "Tunus'a döndü.",
+storyEn: "Returned to Tunis."
+},
+{ year: 1382, city: "İskenderiye", cityEn: "Alexandria", pos: [31.2001, 29.9187],
+story: "Kahire'ye yerleşmeden önce İskenderiye üzerinden geçti.",
+storyEn: "Passed through Alexandria before settling in Cairo."
 },
 { year: 1382, city: "Kahire", cityEn: "Cairo", pos: ortakSehirler["Kahire"].pos,
-story: "Kahire'ye yerleşip başkadı oldu. Tarih felsefesinin, sosyolojinin ve iktisadın babası kabul edilen dev eseri 'Mukaddime'yi bu olgunluk döneminde tamamladı.",
-storyEn: "Settled in Cairo as Grand Qadi. In this mature phase, he completed 'Muqaddimah', making him the father of modern sociology, historiography, and economics."
+story: "Kahire'ye yerleşip kadılık yaptı.",
+storyEn: "Settled in Cairo via Alexandria, served as a judge, and died there in 1406."
+},
+{ year: 1406, city: "Kahire", cityEn: "Cairo", pos: ortakSehirler["Kahire"].pos,
+story: "Kahire'de vefat etti.",
+storyEn: "Died in Cairo."
 }
 ]
 },
@@ -444,13 +549,25 @@ timeline: [
 story: "Endülüs'ün Guadix şehrinde doğdu. Tıp ve felsefe eğitimi aldı.",
 storyEn: "Born in Guadix in al-Andalus. He studied medicine and philosophy."
 },
-{ year: 1130, city: "Fes", cityEn: "Fez", pos: ortakSehirler["Fes"].pos,
-story: "Kuzey Afrika'ya ve dönemin ilim havzası Fes şehrine geçerek Muvahhidler hanedanının sarayında doktor ve kâtip olarak çalıştı. Dönemin entelektüel çevreleriyle yakın bağlar kurdu.",
-storyEn: "Travelled to the historic scientific hub of Fez, acting as physician and state secretary for the Almohad court and forming deep ties with intellectual circles."
+{ year: 1125, city: "Gırnata", cityEn: "Granada", pos: [37.1773, -3.5986],
+story: "Gençliğinde Gırnata'da hekimlik yaptı ve bölge emirinin kâtibi oldu.",
+storyEn: "Practised medicine in Granada as a young man and became secretary to the local ruler."
 },
-{ year: 1154, city: "Marakeş", cityEn: "Marrakesh", pos: [31.6295, -7.9811],
-story: "Muvahhid hükümdarı Ebû Ya'kūb Yûsuf'un sarayında hekim olarak görev yaptı ve dönemin ilim çevrelerinde etkili oldu.",
-storyEn: "Served as a physician at the court of Almohad ruler Abu Yaqub Yusuf and became influential in the scholarly circles of his time."
+{ year: 1154, city: "Tanca", cityEn: "Tangier", pos: [35.7595, -5.8340],
+story: "Septe ve Tanca valisinin sır kâtibi olarak görevlendirildi.",
+storyEn: "Appointed private secretary to the governor of Ceuta and Tangier."
+},
+{ year: 1163, city: "Marakeş", cityEn: "Marrakesh", pos: [31.6295, -7.9811],
+story: "Muvahhid hükümdarı Ebû Ya'kūb Yûsuf'un sarayında başhekim oldu; daha sonra görevini İbn Rüşd'e devretti.",
+storyEn: "Became chief physician at the court of Almohad ruler Abu Yaqub Yusuf; he later passed the role to Ibn Rushd."
+},
+{ year: 1182, city: "Marakeş", cityEn: "Marrakesh", pos: [31.6295, -7.9811],
+story: "Saraydaki görevini İbn Rüşd'e devretti.",
+storyEn: "Passed his court position to Ibn Rushd."
+},
+{ year: 1185, city: "Marakeş", cityEn: "Marrakesh", pos: [31.6295, -7.9811],
+story: "Marakeş'te vefat etti.",
+storyEn: "Died in Marrakesh."
 }
 ]
 },
@@ -461,9 +578,21 @@ timeline: [
 story: "Rey şehrinde doğdu. Gençliğinde müzik ve simya ile uğraştıktan sonra tıp bilimine yöneldi. Şehrin en büyük hastanesinin başhekimi oldu.",
 storyEn: "Born in Rayy. He studied music and alchemy in his youth before committing to medicine, eventually becoming the chief physician of the city's main hospital."
 },
+{ year: 885, city: "Bağdat", cityEn: "Baghdad", pos: ortakSehirler["Bağdat"].pos,
+story: "Gençliğinde tıp eğitimi almak ve ilim merkezlerini görmek için Bağdat'a gitti.",
+storyEn: "As a young man, travelled to Baghdad to study medicine and visit its scholarly centers."
+},
+{ year: 895, city: "Rey", cityEn: "Rayy", pos: ortakSehirler["Rey"].pos,
+story: "Rey'e dönerek hastane başhekimi oldu.",
+storyEn: "Returned to Rayy and became chief physician at its hospital."
+},
 { year: 900, city: "Bağdat", cityEn: "Baghdad", pos: ortakSehirler["Bağdat"].pos,
-story: "Bağdat'a davet edilerek meşhur Adudi Hastanesi'nin kurucu başhekimi oldu. Hastane yerini seçerken şehrin farklı yerlerine et asıp en geç bozulan yeri seçmesi tıp tarihine geçen muazzam bir hijyen adımıdır.",
-storyEn: "Invited to Baghdad as the founding director of the Al-Adudi Hospital. He brilliantly chose the hospital's site by hanging fresh meat around the city and selecting the spot where it decayed slowest."
+story: "Bağdat'taki hastanenin başhekimliğini üstlendi; Bağdat ile Rey arasında gidip geldi.",
+storyEn: "Took charge of a hospital in Baghdad and travelled between Baghdad and Rayy."
+},
+{ year: 925, city: "Rey", cityEn: "Rayy", pos: ortakSehirler["Rey"].pos,
+story: "Yaygın kabul gören tarihlendirmeye göre Rey'de vefat etti.",
+storyEn: "According to a commonly cited chronology, he died in Rayy."
 }
 ]
 },
@@ -474,9 +603,37 @@ timeline: [
 story: "Nişabur'da doğdu. Felsefe ve edebiyatın yanında harika bir matematikçiydi. Üçüncü derece denklemleri geometri kullanarak çözen ilk kişilerden biri oldu.",
 storyEn: "Born in Nishapur. Beyond poetry, he was an exceptional mathematician, being among the first to solve cubic equations utilizing geometric intersections."
 },
-{ year: 1065, city: "Harezm", cityEn: "Khwarazm", pos: ortakSehirler["Harezm"].pos,
-story: "Harezm bölgesinde Selçuklu Sultanı Melikşah'ın davetiyle Celali Takvimi'ni hazırlayan heyetin başına geçti. Güneş yılına dayalı bu takvim tarihin en az hatalı takvidir.",
-storyEn: "Led the committee appointed by Seljuk Sultan Melikshah to design the Jalali Calendar. This solar-based system remains one of the most precise calendars in human history."
+{ year: 1065, city: "Belh", cityEn: "Balkh", pos: [36.7551, 66.8972],
+story: "Gençliğinde eğitim için Belh'te bulundu.",
+storyEn: "Spent time in Balkh for his education as a young man."
+},
+{ year: 1070, city: "Semerkant", cityEn: "Samarkand", pos: [39.6270, 66.9750],
+story: "İlim yolculukları sırasında Semerkant'ta bulundu.",
+storyEn: "Visited Samarkand during his scholarly travels."
+},
+{ year: 1071, city: "Buhara", cityEn: "Bukhara", pos: [39.7681, 64.4556],
+story: "Gençliğindeki ilim yolculukları sırasında Buhara'da bulundu.",
+storyEn: "Visited Bukhara during his scholarly travels as a young man."
+},
+{ year: 1073, city: "Merv", cityEn: "Merv", pos: [37.6651, 62.1917],
+story: "Merv'de bulundu; daha sonra Selçuklu Sultanı Melikşah'ın davetiyle İsfahan'daki rasathanede çalıştı.",
+storyEn: "Spent time in Merv before joining the observatory in Isfahan at the invitation of Seljuk Sultan Malik-Shah."
+},
+{ year: 1076, city: "İsfahan", cityEn: "Isfahan", pos: [32.6546, 51.6680],
+story: "İsfahan rasathanesini yönetti ve Celâlî Takvimi'nin hazırlanmasına katkıda bulundu.",
+storyEn: "Directed the Isfahan observatory and contributed to the Jalali calendar."
+},
+{ year: 1092, city: "Merv", cityEn: "Merv", pos: [37.6651, 62.1917],
+story: "Sultan Melikşah'ın ölümünden sonra bir süre Merv'de kaldı.",
+storyEn: "Stayed in Merv for a time after the death of Sultan Malik-Shah."
+},
+{ year: 1095, city: "Nişabur", cityEn: "Nishapur", pos: ortakSehirler["Nişabur"].pos,
+story: "Nişabur'a döndü ve hayatının sonuna kadar burada yaşadı.",
+storyEn: "Returned to Nishapur, where he lived for the rest of his life."
+},
+{ year: 1131, city: "Nişabur", cityEn: "Nishapur", pos: ortakSehirler["Nişabur"].pos,
+story: "Nişabur'da vefat etti.",
+storyEn: "Died in Nishapur."
 }
 ]
 },
@@ -488,8 +645,12 @@ story: "Basra'da doğdu. Matematik, fizik ve ışık üzerine çalıştı.",
 storyEn: "Born in Basra. He studied mathematics, physics, and the nature of light."
 },
 { year: 1010, city: "Kahire", cityEn: "Cairo", pos: ortakSehirler["Kahire"].pos,
-story: "Fatimi halifesi tarafından Kahire'ye davet edildi. Baraj projesi başarısız olunca ev hapsinde kaldı. Bu karanlık odada ışığın kırılmasını keşfederek modern optik biliminin temeli olan 'Kitab el-Menazır'ı yazdı.",
-storyEn: "Invited to Cairo. After his dam project proved unfeasible, he was placed under house arrest. In his dark room, he invented the camera obscura, authoring 'Kitab al-Manazir'."
+story: "Fâtımî hükümdarı El-Hâkim tarafından Mısır'a davet edildi. Nil projesi gerçekleşmeyince Kahire'de gözlerden uzak yaşadı ve optik çalışmalarını sürdürdü.",
+storyEn: "Invited to Egypt by Fatimid ruler al-Hakim. After the Nile project proved unfeasible, he lived in seclusion in Cairo and continued his work on optics."
+},
+{ year: 1038, city: "Kahire", cityEn: "Cairo", pos: ortakSehirler["Kahire"].pos,
+story: "Yaygın kabul gören tarihlendirmeye göre Kahire'de vefat etti.",
+storyEn: "According to a commonly cited chronology, he died in Cairo."
 }
 ]
 },
@@ -500,26 +661,82 @@ timeline: [
 story: "Tus şehrinde doğdu. Kelam ve fıkıh eğitimlerini tamamladıktan sonra genç yaşta büyük bir otorite haline geldi.",
 storyEn: "Born in Tus. After mastering theology and jurisprudence, he gained immense authority at a young age."
 },
-{ year: 1080, city: "Nişabur", cityEn: "Nishapur", pos: ortakSehirler["Nişabur"].pos,
-story: "Dönemin en elit üniversitesi olan Nişabur Nizamiye Medresesi'ne başmüderris olarak atandı.",
-storyEn: "Appointed rector of the prestigious Al-Nizamiyya of Nishapur."
+{ year: 1073, city: "Cürcân", cityEn: "Gorgan", pos: [36.8390, 54.4348],
+story: "Eğitimini sürdürmek için Cürcân'a gitti.",
+storyEn: "Travelled to Gorgan to continue his education."
+},
+{ year: 1078, city: "Nişabur", cityEn: "Nishapur", pos: ortakSehirler["Nişabur"].pos,
+story: "Nişabur'da İmamü'l-Haremeyn el-Cüveynî'nin öğrencisi oldu.",
+storyEn: "Studied in Nishapur under al-Juwayni."
 },
 { year: 1095, city: "Bağdat", cityEn: "Baghdad", pos: ortakSehirler["Bağdat"].pos,
-story: "Bağdat Nizamiye Medresesi'nin başına geçerek dönemin en nüfuzlu alimi konumuna yükseldi.",
-storyEn: "He headed the Nizamiya of Baghdad, becoming the most influential scholar of his era."
+story: "Bağdat Nizamiye Medresesi'nde müderrislik yaptı; aynı yıl görevini bırakıp Şam'a gitti.",
+storyEn: "Taught at the Baghdad Nizamiyya before leaving his post and travelling to Damascus in 1095."
+},
+{ year: 1095, city: "Şam", cityEn: "Damascus", pos: [33.5138, 36.2765],
+story: "Şam'da inzivaya çekildi.",
+storyEn: "Withdrew from public life in Damascus."
+},
+{ year: 1097, city: "Kudüs", cityEn: "Jerusalem", pos: [31.7683, 35.2137],
+story: "Kudüs'e geçti; ardından hac yolculuğunda Mekke ve Medine'yi ziyaret etti.",
+storyEn: "Travelled to Jerusalem, then visited Mecca and Medina on pilgrimage."
+},
+{ year: 1097, city: "Mekke", cityEn: "Mecca", pos: [21.3891, 39.8579],
+story: "Hac için Mekke'ye gitti.",
+storyEn: "Travelled to Mecca for pilgrimage."
+},
+{ year: 1097, city: "Medine", cityEn: "Medina", pos: [24.4672, 39.6111],
+story: "Hac yolculuğu sırasında Medine'yi ziyaret etti.",
+storyEn: "Visited Medina during his pilgrimage."
+},
+{ year: 1097, city: "Tus", pos: ortakSehirler["Tus"].pos,
+story: "Tus'a dönerek medrese ve tekke kurdu.",
+storyEn: "Returned to Tus, where he established a madrasa and retreat."
+},
+{ year: 1106, city: "Nişabur", cityEn: "Nishapur", pos: ortakSehirler["Nişabur"].pos,
+story: "Nişabur Nizamiye Medresesi'nde yeniden ders verdi.",
+storyEn: "Returned to teaching at the Nizamiyya in Nishapur."
+},
+{ year: 1109, city: "Tus", pos: ortakSehirler["Tus"].pos,
+story: "Tus'a çekildi.",
+storyEn: "Withdrew to Tus."
+},
+{ year: 1111, city: "Tus", pos: ortakSehirler["Tus"].pos,
+story: "Tus'ta vefat etti.",
+storyEn: "Died in Tus."
 }
 ]
 },
 {
 name: "El-Harezmi", nameEn: "Muhammed ibn Musa al-Khwarizmi", color: "#0d9488", start: 780, visibility: true,
 timeline: [
-{ year: 780, city: "Harezm", cityEn: "Khwarazm", pos: ortakSehirler["Harezm"].pos,
-story: "Harezm'de doğdu. Genç yaşta sayı sistemleri ve astronomi üzerine yaptığı çalışmalarla adını tüm İslam coğrafyasına duyurdu.",
-storyEn: "Born in Khwarazm. His early work on arithmetic and astronomy rapidly earned him fame across Islamic academic circles."
+{ year: 780, city: "Hive", cityEn: "Khiva", pos: [41.3775, 60.3597],
+story: "Harezm bölgesindeki Hive'de doğduğu kabul edilir; doğum yeri ve yılı kaynaklarda kesin değildir.",
+storyEn: "Traditionally associated with Khiva in Khwarazm; his exact birthplace and birth year are uncertain."
 },
-{ year: 820, city: "Bağdat", cityEn: "Baghdad", pos: ortakSehirler["Bağdat"].pos,
-story: "Bağdat'taki Beytü'l-Hikme'nin başına getirildi. Hint sayı sistemini alıp 'sıfır' kavramını ekleyerek tarihin ilk cebir kitabını yazdı.",
-storyEn: "Appointed head of House of Wisdom in Baghdad. Introducing decimal systems and zero, he penned 'Al-Kitab al-Mukhtasar...', inventing Algebra."
+{ year: 800, city: "Merv", cityEn: "Merv", pos: [37.6651, 62.1917],
+story: "Gençliğinde Merv'de bulundu ve matematik ile astronomi çalışmalarıyla tanındı.",
+storyEn: "Spent time in Merv as a young scholar and became known for his work in mathematics and astronomy."
+},
+{ year: 819, city: "Bağdat", cityEn: "Baghdad", pos: ortakSehirler["Bağdat"].pos,
+story: "Me'mûn'un kervanıyla Bağdat'a giderek Beytü'l-Hikme çevresinde çalıştı.",
+storyEn: "Travelled to Baghdad with al-Ma'mun's caravan and worked in the scholarly circle of the House of Wisdom."
+},
+{ year: 825, city: "Şam", cityEn: "Damascus", pos: [33.5138, 36.2765],
+story: "Döneme ait anlatılarda Şam'daki Kasîyûn Rasathânesi'nde yaptığı çalışmalardan söz edilir.",
+storyEn: "Accounts of the period associate him with work at the Qasiyun Observatory in Damascus."
+},
+{ year: 830, city: "Sincar Ovası", cityEn: "Sinjar Plain", pos: [36.3209, 41.8754],
+story: "Sincar Ovası'ndaki meridyen ölçümüne katılan bilginler arasındaydı.",
+storyEn: "Was among the scholars associated with the meridian measurement on the Sinjar Plain."
+},
+{ year: 835, city: "Hindistan", cityEn: "India", pos: [28.6139, 77.2090],
+story: "Hint matematiği ve astronomisi üzerine çalışan heyetle ilişkilendirilir; bu seyahatin ayrıntıları kesin değildir.",
+storyEn: "Associated with a delegation studying Indian mathematics and astronomy; details of the journey are uncertain."
+},
+{ year: 850, city: "Bağdat", cityEn: "Baghdad", pos: ortakSehirler["Bağdat"].pos,
+story: "Yaygın kabul gören tarihlendirmeye göre Bağdat'ta vefat etti.",
+storyEn: "According to a commonly cited chronology, he died in Baghdad."
 }
 ]
 }
@@ -851,6 +1068,7 @@ document.getElementById("lblFilter").innerText = langTranslations[lang].filter;
 document.getElementById("lblScholars").innerText = langTranslations[lang].scholars;
 document.getElementById("infoHint").innerText = langTranslations[lang].hint;
 document.getElementById("lblYear").innerText = langTranslations[lang].year;
+document.getElementById("timelineNote").innerText = langTranslations[lang].timelineNote;
 
 document.getElementById("storyBadge").innerText = langTranslations[lang].biography;
 
