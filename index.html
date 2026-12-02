@@ -1344,6 +1344,7 @@ updateYear(currentYear);
 }
 
 function openAtlas() {
+if (playing) pausePlayback();
 document.getElementById("introScreen").hidden = true;
 document.getElementById("homeBtn").hidden = false;
 document.body.classList.remove("intro-active");
