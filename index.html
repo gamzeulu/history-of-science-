@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, shrink-to-fit=no">
+<title>Bilim Tarihi İnteraktif Atlası / Interactive Atlas of History of Science</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" />
+
+<style>
+:root {
+--bg-main: #0b0f19;
+--bg-glass: rgba(20, 24, 33, 0.85);
+--bg-card: rgba(15, 22, 36, 0.95);
+--border-glass: rgba(255, 255, 255, 0.08);
+--text-main: #f3f4f6;
+--text-muted: #9ca3af;
+--text-content: #cbd5e1;
+--accent: #3b82f6;
+--btn-bg: #fff;
+--btn-text: #000;
+--panel-shadow: rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="light"] {
+--bg-main: #f4f6f9;
+--bg-glass: rgba(255, 255, 255, 0.85);
+--bg-card: rgba(255, 255, 255, 0.98);
+--border-glass: rgba(0, 0, 0, 0.08);
+--text-main: #1e293b;
+--text-muted: #64748b;
+--text-content: #334155;
+--btn-bg: #1e293b;
+--btn-text: #fff;
+--panel-shadow: rgba(0, 0, 0, 0.1);
+}
+
+html, body {
+margin: 0; padding: 0; height: 100%; width: 100%;
+font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+background: var(--bg-main);
+overflow: hidden;
+-webkit-tap-highlight-color: transparent;
+transition: background 0.3s ease;
+}
+
+#map {
+position: absolute;
+top: 0; bottom: 0; left: 0; right: 0;
+width: 100%; height: 100%;
+z-index: 1;
+background: var(--bg-main);
+}
+
+.panel {
+position: absolute;
+background: var(--bg-glass);
+backdrop-filter: blur(12px);
+-webkit-backdrop-filter: blur(12px);
+border: 1px solid var(--border-glass);
+padding: 14px;
+border-radius: 14px;
+box-shadow: 0 10px 30px var(--panel-shadow);
+z-index: 1000;
+font-size: 13px;
+color: var(--text-main);
+max-height: 35vh;
+overflow-y: auto;
+-webkit-overflow-scrolling: touch;
+transition: background 0.3s, border 0.3s, color 0.3s, box-shadow 0.3s;
+}
+
+#togglePanel { top: 20px; left: 20px; width: 180px; }
+#activePanel { top: 20px; right: 20px; width: 210px; }
+
+#langPanel {
+position: absolute;
+top: 20px;
+left: 50%;
+transform: translateX(-50%);
+z-index: 1003;
+display: flex;
+gap: 10px;
+}
+
+.lang-btn {
+padding: 6px 12px;
+font-size: 12px;
+font-weight: bold;
+border-radius: 20px;
+border: 1px solid var(--border-glass);
+cursor: pointer;
+background: var(--bg-glass);
+color: var(--text-main);
+backdrop-filter: blur(8px);
+transition: all 0.2s;
+}
+.lang-btn.active {
+background: var(--accent);
+color: #fff;
+border-color: var(--accent);
+}
+
+#controlPanel {
+position: absolute;
+bottom: 30px; left: 50%; transform: translateX(-50%);
+width: 85%; max-width: 420px; text-align: center; max-height: none;
+padding: 16px; border-radius: 16px;
+z-index: 1001;
+}
+
+#storyCard {
+position: absolute;
+bottom: -350px; left: 50%; transform: translateX(-50%);
+width: 90%; max-width: 520px;
+background: var(--bg-card);
+backdrop-filter: blur(16px);
+-webkit-backdrop-filter: blur(16px);
+border: 1px solid var(--border-glass);
+color: var(--text-main);
+border-radius: 20px;
+box-shadow: 0 15px 40px var(--panel-shadow);
+z-index: 1002;
+transition: bottom 0.5s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s, border 0.3s, color 0.3s;
+padding: 20px;
+box-sizing: border-box;
+max-height: 45vh;
+overflow-y: auto;
+}
+#storyCard.active { bottom: 180px; }
+
+#storyCard .close-btn {
+position: absolute; top: 12px; right: 18px; font-size: 22px;
+cursor: pointer; color: var(--text-muted); font-weight: 300;
+transition: color 0.2s;
+}
+#storyCard .close-btn:hover { color: var(--text-main); }
+
+#storyBadge {
+display: inline-block; padding: 4px 10px; border-radius: 20px;
+font-size: 10px; font-weight: 700; text-transform: uppercase; margin-bottom: 10px;
+letter-spacing: 0.5px;
+}
+
+.panel b, #storyCard h3 {
+display: block; margin: 0 0 8px 0;
+border-bottom: 1px solid var(--border-glass);
+padding-bottom: 6px; font-weight: 600; letter-spacing: 0.5px;
+}
+#storyCard h3 { font-size: 18px; padding-right: 25px; border-bottom: none; margin-bottom: 4px; }
+#storyContent { font-size: 14px; color: var(--text-content); line-height: 1.6; transition: color 0.3s; }
+
+#activeList { padding-left: 0; margin: 0; list-style-type: none; max-height: 55vh; overflow:auto; }
+#activeList li {
+margin-bottom: 4px; cursor: pointer; padding: 8px; border-radius: 8px;
+transition: all 0.2s ease; display: flex; align-items: center; gap: 8px;
+}
+#activeList li:hover { background: rgba(0,0,0,0.04); }
+[data-theme="dark"] #activeList li:hover { background: rgba(255,255,255,0.05); }
+
+button {
+padding: 10px 12px; border: 0; background: var(--btn-bg); color: var(--btn-text);
+border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 14px;
+width: 100%; -webkit-appearance: none; transition: all 0.2s;
+}
+button:active { transform: scale(0.98); opacity: 0.9; }
+
+input[type="range"] {
+width: 100%; margin: 14px 0;
+height: 5px; -webkit-appearance: none; background: var(--border-glass); border-radius: 10px;
+outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+-webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%;
+background: var(--btn-bg); cursor: pointer; transition: transform 0.1s;
+box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.2); }
+
+label {
+display: flex; align-items: center; gap: 8px;
+margin-bottom: 6px; cursor: pointer; padding: 4px 6px; border-radius: 6px;
+transition: background 0.2s;
+}
+label:hover { background: rgba(0,0,0,0.04); }
+[data-theme="dark"] label:hover { background: rgba(255,255,255,0.05); }
+
+input[type="checkbox"], input[type="radio"] {
+accent-color: var(--accent); width: 15px; height: 15px; margin: 0;
+cursor: pointer;
+}
+#infoHint { font-size: 11px; color: var(--text-muted); margin-bottom: 8px; display: block; }
+
+.city-pin-icon {
+background: none !important;
+border: none !important;
+display: flex !important;
+align-items: center !important;
+justify-content: center !important;
+width: 80px !important;
+height: 60px !important;
+}
+
+.city-pin-icon span {
+font-size: 26px;
+line-height: 1;
+filter: drop-shadow(0 3px 5px rgba(0,0,0,0.5));
+cursor: pointer;
+display: inline-block;
+}
+
+.city-label {
+font-size: 11px;
+font-weight: 700;
+color: #ffffff;
+text-shadow: 0 2px 6px rgba(0,0,0,0.7);
+background: rgba(59,130,246,0.35);
+border: 1px solid rgba(255,255,255,0.18);
+padding: 2px 8px;
+border-radius: 999px;
+backdrop-filter: blur(8px);
+-webkit-backdrop-filter: blur(8px);
+white-space: nowrap;
+margin-top: 2px;
+max-width: 180px;
+overflow: hidden;
+text-overflow: ellipsis;
+}
+
+.scholar-pin-icon {
+background: none !important;
+border: none !important;
+display: flex !important;
+align-items: center !important;
+justify-content: center !important;
+width: 18px !important;
+height: 18px !important;
+}
+
+.scholar-pin {
+display: block;
+width: 14px; height: 14px;
+border-radius: 50%;
+box-shadow: 0 1px 4px rgba(0,0,0,0.6);
+border: 2px solid #fff;
+}
+
+#exportControls { display:flex; gap:8px; margin-top:8px; }
+#exportBtn, #exportPNGBtn { padding:8px 10px; font-size:13px; }
+
+@media(max-width: 767px) {
+.panel { font-size: 11px; padding: 10px; }
+#togglePanel { top: 75px; left: 10px; width: 140px; max-height: 25vh; }
+#activePanel { top: 75px; right: 10px; width: 150px; max-height: 35vh; }
+#langPanel { top: 15px; }
+#controlPanel { bottom: 15px; width: 92%; padding: 12px; }
+#storyCard { max-height: 38vh; }
+#storyCard.active { bottom: 165px; width: 92%; z-index: 1005; }
+button { padding: 10px; font-size: 13px; }
+}
+</style>
+</head>
+
+<body data-theme="dark">
+<div id="map" aria-label="Interactive historical map"></div>
+
+<div id="langPanel">
+<button class="lang-btn active" id="btnTr" onclick="changeLanguage('tr')">TR 🇹🇷</button>
+<button class="lang-btn" id="btnEn" onclick="changeLanguage('en')">EN 🇬🇧</button>
+</div>
+
+<div id="togglePanel" class="panel" role="region" aria-label="Filters">
+<b id="lblFilter">Filtrele</b>
+<div id="checkboxes"></div>
+</div>
+
+<div id="activePanel" class="panel" role="region" aria-label="Scholars">
+<b id="lblScholars">Bilim İnsanları</b>
+<span id="infoHint">📱 İsme dokun & incele</span>
+<ul id="activeList" aria-live="polite"></ul>
+</div>
+
+<div id="storyCard" role="dialog" aria-modal="false" aria-hidden="true">
+<span class="close-btn" onclick="unselectScholar()" aria-label="Close">×</span>
+<span id="storyBadge">Biyografi</span>
+<h3 id="storyTitle">Bilim İnsanı Adı</h3>
+<div id="storyContent">Hikaye detayları...</div>
+</div>
+
+<div id="controlPanel" class="panel" role="region" aria-label="Controls">
+<b style="font-size: 15px;"><span id="lblYear">Yıl</span>: <span id="yearLabel" style="color: var(--accent);">700</span></b>
+<input type="range" min="700" max="1500" value="700" id="yearSlider" aria-label="Year slider">
+<button id="playBtn" onclick="togglePlay()">▶ Oynat</button>
+
+<div id="exportControls">
+<button id="exportBtn" title="Export map (print) / PNG">🖨️ Export</button>
+<button id="exportPNGBtn" title="Download PNG">⬇️ PNG</button>
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet-easyprint@2.1.9/dist/bundle.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<script>
+let currentLang = 'tr';
+let currentTheme = 'dark';
+
+const langTranslations = {
+tr: {
+filter: "Filtrele",
+scholars: "Bilim İnsanları",
+hint: "📱 İsme dokun & incele",
+year: "Yıl",
+play: "▶ Oynat",
+pause: "⏸ Durdur",
+replay: "▶ Yeniden Başlat",
+biography: "Biyografi",
+travelDiary: "Seyahat Günlüğü",
+sharedCenter: "Ortak Bilim Merkezi",
+noScholar: "Kayıtlı bilim insanı yok.",
+passedScholars: "Yolu Geçen Alimler",
+defaultCityDesc: "Tarih boyunca bilim insanlarının göç yolları üzerinde yer almış önemli bir medeniyet havzası.",
+themeTitle: "Harita Teması",
+darkTheme: "🌙 Karanlık Mod",
+lightTheme: "☀️ Aydınlık Mod"
+},
+en: {
+filter: "Filter",
+scholars: "Scholars",
+hint: "Tap name to explore",
+year: "Year",
+play: "▶ Play",
+pause: "⏸ Pause",
+replay: "▶ Replay",
+biography: "Biography",
+travelDiary: "Travel Diary",
+sharedCenter: "Shared Science Center",
+noScholar: "No scholars recorded.",
+passedScholars: "Scholars Visited",
+defaultCityDesc: "An important center of civilization along the migration routes of scientists throughout history.",
+themeTitle: "Map Theme",
+darkTheme: "🌙 Dark Mode",
+lightTheme: "☀️ Light Mode"
+}
+};
+
+const ortakSehirler = {
+  "Harezm": { pos: [41.5000, 60.0000], nameEn: "Khwarazm" },
+  "Tus": { pos: [36.4500, 59.5167], nameEn: "Tus" },
+  "Nişabur": { pos: [36.2133, 58.7958], nameEn: "Nishapur" },
+  "Rey": { pos: [35.5833, 51.4333], nameEn: "Rayy" },
+  "Bağdat": { pos: [33.3152, 44.3661], nameEn: "Baghdad" },
+  "Kahire": { pos: [30.0444, 31.2357], nameEn: "Cairo" },
+  "Fes": { pos: [34.0331, -5.0003], nameEn: "Fez" }
+};
+
+// SVG Çizgilerinin yakınlaştırma esnasında kaymasını önleyen Canvas/SVG Renderer ayarı
+const mapRenderer = L.canvas({ padding: 0.5 });
+
+let map = L.map("map", {
+tap: false,
+zoomControl: false,
+bounceAtZoomLimits: true,
+renderer: mapRenderer
+}).setView([34, 43], 4);
+
+const mapStyles = {
+dark: "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+light: "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
+};
+
+let baseTileLayer = L.tileLayer(mapStyles.dark, {
+maxZoom: 18,
+attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+}).addTo(map);
+
+let currentYear = 700;
+let playing = false;
+let timer = null;
+let selectedScholarIndex = null;
+let preSelectionState = null;
+
+let scholarCluster = L.layerGroup().addTo(map);
+let cityCluster = L.layerGroup().addTo(map);
+let sharedCitiesLayer = L.layerGroup();
+
+const scholars = [
+{
+name: "Cabir bin Hayyan", nameEn: "Jabir ibn Hayyan", color: "#f1c40f", start: 721, visibility: true,
+timeline: [
+{ year: 721, city: "Tus", pos: ortakSehirler["Tus"].pos,
+story: "Horasan'ın Tus şehrinde doğdu. Eczacı olan babasından maddelerin gizemini öğrendi, gençlik yıllarında ilk felsefi eğitimlerini burada aldı.",
+storyEn: "Born in Tus, Khorasan. He learned the mystery of substances from his pharmacist father and received his first philosophical education here in his youth."
+},
+{ year: 780, city: "Bağdat", cityEn: "Baghdad", pos: ortakSehirler["Bağdat"].pos,
+story: "Halife Harun Reşid'in davetiyle Bağdat sarayına katıldı. Saray eczacılığını yönetirken 'Kitab el-Kimya' eserini yazarak tıp ve metalurji alanında çığır açtı.",
+storyEn: "Joined the Baghdad court at Caliph Harun al-Rashid's invitation. While managing the palace pharmacy, he wrote 'Kitab al-Kimya', revolutionizing medicine and metallurgy."
+}
+]
+},
+{
+name: "İbn Sina", nameEn: "Avicenna (Ibn Sina)", color: "#3b82f6", start: 980, visibility: true,
+timeline: [
+{ year: 1000, city: "Harezm", cityEn: "Khwarazm", pos: ortakSehirler["Harezm"].pos,
+story: "Siyasi kargaşalar sonucu Harezm bölgesine geçti. Burada diğer büyük deha el-Biruni ile tanışarak evrenin yapısı üzerine ortak bilimsel mektuplaşmalar yaptı.",
+storyEn: "Moved to the Khwarazm region due to political turmoil. Here he met the great polymath al-Biruni and exchanged key scientific letters on the structure of the universe."
+},
+{ year: 1010, city: "Rey", cityEn: "Rayy", pos: ortakSehirler["Rey"].pos,
+story: "Savaşlar yüzünden Rey şehrine sığındı. Büveyhi hanedanının sarayında başhekimlik yaparken, tıp dünyasını asırlarca yönetecek 'El-Kanun fi't-Tıbb' kitabına başladı.",
+storyEn: "Fled to Rayy due to conflicts. Serving as chief physician in the Buyid dynasty's court, he began 'The Canon of Medicine', which governed global medicine for centuries."
+}
+]
+},
+{
+name: "El-Biruni", nameEn: "Al-Biruni", color: "#ef4444", start: 973, visibility: true,
+timeline: [
+{ year: 973, city: "Harezm", cityEn: "Khwarazm", pos: ortakSehirler["Harezm"].pos,
+story: "Harezm'de doğdu. Erken yaşta matematik ve coğrafya çalıştı. Dünya'nın çapını hesaplayabilmek için ilk küresel geometri modellerini burada geliştirdi.",
+storyEn: "Born in Khwarazm. Studying math and geography at an early age, he developed the first spherical geometry models here to calculate Earth's circumference."
+},
+{ year: 1010, city: "Rey", cityEn: "Rayy", pos: ortakSehirler["Rey"].pos,
+story: "İbn Sina ile bilimsel temaslarda bulunmak üzere Rey havzasına uğradı ve gökbilim ölçümlerini burada genişletti.",
+storyEn: "Visited Rayy region to conduct astronomical observations and collaborate with contemporary scholars."
+}
+]
+},
+{
+name: "İbn Haldun", nameEn: "Ibn Khaldun", color: "#10b981", start: 1332, visibility: true,
+timeline: [
+{ year: 1360, city: "Fes", cityEn: "Fez", pos: ortakSehirler["Fes"].pos,
+story: "Fas Sultanlığı bünyesindeki bilim merkezi Fes şehrinde üst düzey devlet görevlisi oldu. Saray içindeki entrikalara şahit olması, devletlerin yükseliş ve çöküş yasalarını anlamasını sağladı.",
+storyEn: "Appointed as high royal official in the scientific hub of Fez. Witnessing court intrigues helped him devise his laws of the rise and fall of civilizations."
+},
+{ year: 1382, city: "Kahire", cityEn: "Cairo", pos: ortakSehirler["Kahire"].pos,
+story: "Kahire'ye yerleşip başkadı oldu. Tarih felsefesinin, sosyolojinin ve iktisadın babası kabul edilen dev eseri 'Mukaddime'yi bu olgunluk döneminde tamamladı.",
+storyEn: "Settled in Cairo as Grand Qadi. In this mature phase, he completed 'Muqaddimah', making him the father of modern sociology, historiography, and economics."
+}
+]
+},
+{
+name: "İbn Tufeyl", nameEn: "Ibn Tufayl", color: "#a855f7", start: 1105, visibility: true,
+timeline: [
+{ year: 1130, city: "Fes", cityEn: "Fez", pos: ortakSehirler["Fes"].pos,
+story: "Kuzey Afrika'ya ve dönemin ilim havzası Fes şehrine geçerek Muvahhidler hanedanının sarayında doktor ve kâtip olarak çalıştı. Dönemin entelektüel çevreleriyle yakın bağlar kurdu.",
+storyEn: "Travelled to the historic scientific hub of Fez, acting as physician and state secretary for the Almohad court and forming deep ties with intellectual circles."
+}
+]
+},
+{
+name: "Ebubekir er-Razi", nameEn: "Rhazes (Al-Razi)", color: "#14b8a6", start: 865, visibility: true,
+timeline: [
+{ year: 865, city: "Rey", cityEn: "Rayy", pos: ortakSehirler["Rey"].pos,
+story: "Rey şehrinde doğdu. Gençliğinde müzik ve simya ile uğraştıktan sonra tıp bilimine yöneldi. Şehrin en büyük hastanesinin başhekimi oldu.",
+storyEn: "Born in Rayy. He studied music and alchemy in his youth before committing to medicine, eventually becoming the chief physician of the city's main hospital."
+},
+{ year: 900, city: "Bağdat", cityEn: "Baghdad", pos: ortakSehirler["Bağdat"].pos,
+story: "Bağdat'a davet edilerek meşhur Adudi Hastanesi'nin kurucu başhekimi oldu. Hastane yerini seçerken şehrin farklı yerlerine et asıp en geç bozulan yeri seçmesi tıp tarihine geçen muazzam bir hijyen adımıdır.",
+storyEn: "Invited to Baghdad as the founding director of the Al-Adudi Hospital. He brilliantly chose the hospital's site by hanging fresh meat around the city and selecting the spot where it decayed slowest."
+}
+]
+},
+{
+name: "Ömer Hayyam", nameEn: "Omar Khayyam", color: "#ea580c", start: 1048, visibility: true,
+timeline: [
+{ year: 1048, city: "Nişabur", cityEn: "Nishapur", pos: ortakSehirler["Nişabur"].pos,
+story: "Nişabur'da doğdu. Felsefe ve edebiyatın yanında harika bir matematikçiydi. Üçüncü derece denklemleri geometri kullanarak çözen ilk kişilerden biri oldu.",
+storyEn: "Born in Nishapur. Beyond poetry, he was an exceptional mathematician, being among the first to solve cubic equations utilizing geometric intersections."
+},
+{ year: 1065, city: "Harezm", cityEn: "Khwarazm", pos: ortakSehirler["Harezm"].pos,
+story: "Harezm bölgesinde Selçuklu Sultanı Melikşah'ın davetiyle Celali Takvimi'ni hazırlayan heyetin başına geçti. Güneş yılına dayalı bu takvim tarihin en az hatalı takvidir.",
+storyEn: "Led the committee appointed by Seljuk Sultan Melikshah to design the Jalali Calendar. This solar-based system remains one of the most precise calendars in human history."
+}
+]
+},
+{
+name: "Hasan bin Heysem", nameEn: "Alhazen (Ibn al-Haytham)", color: "#06b6d4", start: 965, visibility: true,
+timeline: [
+{ year: 1010, city: "Kahire", cityEn: "Cairo", pos: ortakSehirler["Kahire"].pos,
+story: "Fatimi halifesi tarafından Kahire'ye davet edildi. Baraj projesi başarısız olunca ev hapsinde kaldı. Bu karanlık odada ışığın kırılmasını keşfederek modern optik biliminin temeli olan 'Kitab el-Menazır'ı yazdı.",
+storyEn: "Invited to Cairo. After his dam project proved unfeasible, he was placed under house arrest. In his dark room, he invented the camera obscura, authoring 'Kitab al-Manazir'."
+}
+]
+},
+{
+name: "İmam Gazali", nameEn: "Al-Ghazali", color: "#c084fc", start: 1058, visibility: true,
+timeline: [
+{ year: 1058, city: "Tus", pos: ortakSehirler["Tus"].pos,
+story: "Tus şehrinde doğdu. Kelam ve fıkıh eğitimlerini tamamladıktan sonra genç yaşta büyük bir otorite haline geldi.",
+storyEn: "Born in Tus. After mastering theology and jurisprudence, he gained immense authority at a young age."
+},
+{ year: 1080, city: "Nişabur", cityEn: "Nishapur", pos: ortakSehirler["Nişabur"].pos,
+story: "Dönemin en elit üniversitesi olan Nişabur Nizamiye Medresesi'ne başmüderris olarak atandı.",
+storyEn: "Appointed rector of the prestigious Al-Nizamiyya of Nishapur."
+},
+{ year: 1095, city: "Bağdat", cityEn: "Baghdad", pos: ortakSehirler["Bağdat"].pos,
+story: "Bağdat Nizamiye Medresesi'nin başına geçerek dönemin en nüfuzlu alimi konumuna yükseldi.",
+storyEn: "He headed the Nizamiya of Baghdad, becoming the most influential scholar of his era."
+}
+]
+},
+{
+name: "El-Harezmi", nameEn: "Muhammed ibn Musa al-Khwarizmi", color: "#0d9488", start: 780, visibility: true,
+timeline: [
+{ year: 780, city: "Harezm", cityEn: "Khwarazm", pos: ortakSehirler["Harezm"].pos,
+story: "Harezm'de doğdu. Genç yaşta sayı sistemleri ve astronomi üzerine yaptığı çalışmalarla adını tüm İslam coğrafyasına duyurdu.",
+storyEn: "Born in Khwarazm. His early work on arithmetic and astronomy rapidly earned him fame across Islamic academic circles."
+},
+{ year: 820, city: "Bağdat", cityEn: "Baghdad", pos: ortakSehirler["Bağdat"].pos,
+story: "Bağdat'taki Beytü'l-Hikme'nin başına getirildi. Hint sayı sistemini alıp 'sıfır' kavramını ekleyerek tarihin ilk cebir kitabını yazdı.",
+storyEn: "Appointed head of House of Wisdom in Baghdad. Introducing decimal systems and zero, he penned 'Al-Kitab al-Mukhtasar...', inventing Algebra."
+}
+]
+}
+];
+
+const cityStories = {
+"Bağdat": {
+tr: "<b>Beytü'l-Hikme (Bilgelik Evi) Çağı:</b> 8. ve 9. yüzyıllarda dünyanın bilim kalbi buradaydı. El-Harezmi, Cabir bin Hayyan ve Er-Razi gibi dehalar burada modern cebir, kimya ve tıp bilimlerini kurdular.",
+en: "<b>Era of House of Wisdom:</b> In the 8th and 9th centuries, this was the scientific heart of the world. Al-Khwarizmi, Jabir, and Al-Razi founded modern algebra, chemistry, and medicine here."
+},
+"Harezm": {
+tr: "<b>Ceyhun Havzası Akademisi:</b> El-Harezmi, İbn Sina, El-Biruni ve Ömer Hayyam'ın yollarının kesiştiği, matematik ve küresel geometrinin dünya tarihindeki en parlak dönemini yaşadığı havza.",
+en: "<b>Oxus Basin Academy:</b> The basin where the paths of Al-Khwarizmi, Avicenna, Al-Biruni, and Omar Khayyam crossed, representing a gold standard of spherical geometry and mathematics."
+},
+"Rey": {
+tr: "<b>Büyük İpek Yolu Kavşağı:</b> Doğu-Batı ticaretinin kalbindeki Rey, İbn Sina ve Ebubekir er-Razi gibi dev tıp alimlerinin başhekimlik yaptığı dev kütüphanelere ve tıp merkezlerine sahipti.",
+en: "<b>Great Silk Road Intersection:</b> Rayy possessed massive libraries and hospitals where eminent figures like Avicenna and Rhazes acted as chief physicians."
+},
+"Kahire": {
+tr: "<b>Optik ve Sosyolojinin Beşiği:</b> İbn Haldun'un sosyolojiyi olgunlaştırdığı, İbnü'l-Heysem'in ev hapsindeki karanlık odada modern optik biliminin kurduğu efsanevi şehir.",
+en: "<b>Cradle of Optics & Sociology:</b> The legendary city where Ibn Khaldun refined sociology and Alhazen formulated modern optics under house arrest."
+},
+"Fes": {
+tr: "<b>Karaviyyin Havzası:</b> Dünyanın en eski aktif üniversitelerinden biri olan Karaviyyin Üniversitesi'ne ev sahipliği yapan Fes, İbn Haldun ve İbn Tufeyl gibi Batı İslam dünyasının en parlak zihinlerini yetiştiren ana merkezdi.",
+en: "<b>University of al-Qarawiyyin:</b> Hosting the oldest continually operating university, Fez nurtured brilliant minds of the Western Islamic world, including Ibn Khaldun and Ibn Tufayl."
+},
+"Tus": {
+tr: "<b>Horasan İlim Yolu:</b> Cabir bin Hayyan ve İmam Gazali'nin yetiştiği, Doğu İslam dünyasının köklü bilim havzası.",
+en: "<b>Khorasan Scientific Hub:</b> The fundamental center of learning where scholars like Jabir and Al-Ghazali were nurtured."
+},
+"Nişabur": {
+tr: "<b>Nizamiye Medreseleri Merkezi:</b> Ömer Hayyam ve İmam Gazali'nin dersler verdiği ve ilk gözlemevi çalışmalarının yapıldığı tarihi şehir.",
+en: "<b>Center of Nizamiyya:</b> Historical city where Omar Khayyam and Al-Ghazali produced ground-breaking works."
+}
+};
+
+scholars.forEach((s, idx) => {
+s.poly = L.polyline([], { color: s.color, weight: 3.5, opacity: 0.85, lineCap: 'round', lineJoin: 'round' }).addTo(map);
+
+s.fullPoly = L.polyline(s.timeline.map(p => p.pos), {
+color: s.color, weight: 4, opacity: 0.25, dashArray: "6, 12", interactive:false
+});
+
+// İkon ankraj merkezi tam ortaya hizalandı (iconAnchor: [9, 9])
+s.marker = L.marker([0,0], {
+icon: L.divIcon({
+className: 'scholar-pin-icon',
+html: `<span class="scholar-pin" style="background:${s.color};"></span>`,
+iconSize: [18,18],
+iconAnchor: [9,9]
+})
+});
+
+s.marker.bindTooltip("", { direction: 'top', offset: [0, -10], opacity: 0.95 });
+s.marker.on('click', () => selectScholar(idx));
+});
+
+function drawSharedCities(){
+sharedCitiesLayer.clearLayers();
+cityCluster.clearLayers();
+
+let cityMap = {};
+scholars.forEach(s => {
+s.timeline.forEach(p => {
+let cName = p.city;
+if(ortakSehirler[cName]) {
+  if(!cityMap[cName]) cityMap[cName] = {pos: ortakSehirler[cName].pos, list: [], nameEn: ortakSehirler[cName].nameEn};
+  const sName = (currentLang === 'en') ? s.nameEn : s.name;
+  if(!cityMap[cName].list.includes(sName)) {
+    cityMap[cName].list.push(sName);
+  }
+}
+});
+});
+
+Object.entries(cityMap).forEach(([city, d]) => {
+let dispCityName = (currentLang === 'en') ? d.nameEn : city;
+
+let marker = L.marker(d.pos, {
+icon: L.divIcon({
+className: 'city-pin-icon',
+html: `
+<div style="display:flex; flex-direction:column; align-items:center;">
+<span aria-hidden="true">📍</span>
+<div class="city-label">${dispCityName}</div>
+</div>
+`,
+iconSize: [80, 60],
+iconAnchor: [40, 30] // Tam nokta merkezlemesi ayarlandı
+})
+});
+
+marker.bindTooltip(dispCityName, {direction:'top', offset:[0,-8], permanent:false});
+marker.on('click', (e) => {
+L.DomEvent.stopPropagation(e);
+openCityCard(city, dispCityName, d.list);
+map.flyTo(d.pos, 5, { duration: 1.2 });
+});
+
+cityCluster.addLayer(marker);
+});
+
+sharedCitiesLayer.addLayer(cityCluster);
+map.addLayer(sharedCitiesLayer);
+}
+
+function openScholarCard(scholarIdx, station) {
+let s = scholars[scholarIdx];
+let card = document.getElementById("storyCard");
+let badge = document.getElementById("storyBadge");
+
+badge.style.backgroundColor = s.color;
+badge.style.color = (s.color === "#f1c40f") ? "#000" : "#fff";
+
+let badgeText = langTranslations[currentLang].travelDiary;
+badge.innerText = `${badgeText} (${station.year})`;
+
+let displayScholarName = (currentLang === 'en') ? s.nameEn : s.name;
+let displayCityName = (currentLang === 'en') ? (station.cityEn || station.city) : station.city;
+let displayStory = (currentLang === 'en') ? station.storyEn : station.story;
+
+document.getElementById("storyTitle").innerText = `${displayScholarName} — ${displayCityName}`;
+document.getElementById("storyContent").innerHTML = displayStory;
+
+card.classList.add("active");
+card.setAttribute("aria-hidden", "false");
+}
+
+function openCityCard(originalCityKey, displayCityName, scholarList) {
+let card = document.getElementById("storyCard");
+let badge = document.getElementById("storyBadge");
+
+badge.style.backgroundColor = "var(--accent)";
+badge.style.color = "#fff";
+badge.innerText = langTranslations[currentLang].sharedCenter;
+
+let historyText = "";
+if (cityStories[originalCityKey]) {
+historyText = (currentLang === 'en') ? cityStories[originalCityKey].en : cityStories[originalCityKey].tr;
+} else {
+historyText = langTranslations[currentLang].defaultCityDesc;
+}
+
+let scholarsTitle = langTranslations[currentLang].passedScholars;
+let scholarsText = scholarList.length > 0
+? `<br><br><b style="color:var(--accent)">${scholarsTitle}:</b> ${scholarList.join(", ")}`
+: "";
+
+document.getElementById("storyTitle").innerText = `📌 ${displayCityName}`;
+document.getElementById("storyContent").innerHTML = historyText + scholarsText;
+
+card.classList.add("active");
+card.setAttribute("aria-hidden", "false");
+}
+
+function closeStoryCard() {
+document.getElementById("storyCard").classList.remove("active");
+document.getElementById("storyCard").setAttribute("aria-hidden", "true");
+}
+
+function selectScholar(index) {
+if (!scholars[index].visibility || currentYear < scholars[index].start) return;
+
+if (selectedScholarIndex === null) {
+  preSelectionState = {
+    center: map.getCenter(),
+    zoom: map.getZoom()
+  };
+}
+
+selectedScholarIndex = index;
+
+scholars.forEach((other, i) => {
+if (i !== index) {
+other.poly.setStyle({ opacity: 0.05, weight: 1.5 });
+if (other.marker && other.marker.getElement) {
+const el = other.marker.getElement();
+if (el) el.style.opacity = 0.35;
+}
+}
+});
+
+let s = scholars[index];
+if(!map.hasLayer(s.fullPoly)) s.fullPoly.addTo(map);
+s.poly.setStyle({ opacity: 1, weight: 5 });
+if(!map.hasLayer(s.poly)) map.addLayer(s.poly);
+
+const passedStations = s.timeline.filter(p => p.year <= currentYear);
+if (passedStations.length > 0) {
+const lastStation = passedStations[passedStations.length - 1];
+s.marker.setLatLng(lastStation.pos);
+if(!map.hasLayer(s.marker)) scholarCluster.addLayer(s.marker);
+openScholarCard(index, lastStation);
+
+s.marker.setTooltipContent(`${(currentLang==='en'?s.nameEn:s.name)} — ${(currentLang==='en'?(lastStation.cityEn||lastStation.city):lastStation.city)}`);
+} else {
+closeStoryCard();
+}
+
+if (s.fullPoly && s.fullPoly.getBounds) {
+map.flyToBounds(s.fullPoly.getBounds(), { padding: [60, 60], duration: 1.2 });
+}
+}
+
+function unselectScholar() {
+selectedScholarIndex = null;
+
+scholars.forEach(s => {
+if (map.hasLayer(s.fullPoly)) map.removeLayer(s.fullPoly);
+s.poly.setStyle({ opacity: 0.85, weight: 3.5 });
+if (s.marker && s.marker.getElement) {
+const el = s.marker.getElement();
+if (el) el.style.opacity = 1;
+}
+});
+
+closeStoryCard();
+
+if (preSelectionState) {
+  map.flyTo(preSelectionState.center, preSelectionState.zoom, { duration: 1 });
+  preSelectionState = null;
+}
+
+updateYear(currentYear);
+}
+
+function updateYear(y){
+currentYear = y;
+document.getElementById("yearLabel").innerText = y;
+document.getElementById("yearSlider").value = y;
+
+let listHtml = "";
+
+scholarCluster.clearLayers();
+
+scholars.forEach((s, idx) => {
+if (!s.visibility || y < s.start) {
+s.poly.setLatLngs([]);
+if (map.hasLayer(s.poly)) map.removeLayer(s.poly);
+if (map.hasLayer(s.marker)) {
+try { scholarCluster.removeLayer(s.marker); } catch(e){}
+}
+return;
+}
+
+const isSelected = selectedScholarIndex === idx;
+const bgStyle = isSelected
+? `background: rgba(150,150,150,0.15); font-weight: 600; border-left: 4px solid ${s.color};`
+: '';
+
+const displayName = (currentLang === 'en') ? s.nameEn : s.name;
+
+listHtml += `<li style="${bgStyle}" tabindex="0" data-idx="${idx}" onkeydown="if(event.key==='Enter'||event.key===' ') { selectScholar(${idx}); event.preventDefault(); }" onclick="selectScholar(${idx}); event.stopPropagation();">
+<span style="color:${s.color}; font-size: 14px;">■</span> ${displayName}
+<small style="color:var(--text-muted)">(${s.start})</small>
+</li>`;
+
+const passedStations = s.timeline.filter(p => p.year <= y);
+
+if (passedStations.length > 0) {
+s.poly.setLatLngs(passedStations.map(p => p.pos));
+if (!map.hasLayer(s.poly)) map.addLayer(s.poly);
+
+const currentStation = passedStations[passedStations.length - 1];
+s.marker.setLatLng(currentStation.pos);
+
+const tooltipText = `${(currentLang==='en'?s.nameEn:s.name)} — ${(currentLang==='en'?(currentStation.cityEn||currentStation.city):currentStation.city)} (${currentStation.year})`;
+s.marker.setTooltipContent(tooltipText);
+
+setTimeout(()=>{ 
+if (s.marker.getElement) {
+const el = s.marker.getElement();
+if (el) {
+el.setAttribute('role','button');
+el.setAttribute('tabindex','0');
+el.setAttribute('aria-label', tooltipText);
+el.addEventListener('keydown', (ev) => { if(ev.key==='Enter' || ev.key===' ') selectScholar(idx); });
+}
+}
+}, 50);
+
+scholarCluster.addLayer(s.marker);
+
+if (isSelected) openScholarCard(idx, currentStation);
+} else {
+s.poly.setLatLngs([]);
+if (map.hasLayer(s.poly)) map.removeLayer(s.poly);
+try { scholarCluster.removeLayer(s.marker); } catch(e){}
+}
+});
+
+document.getElementById("activeList").innerHTML =
+listHtml || `<li>${langTranslations[currentLang].noScholar}</li>`;
+}
+
+function togglePlay(){
+playing = !playing;
+let btn = document.getElementById("playBtn");
+
+if(!playing){
+if(timer) clearInterval(timer);
+btn.innerText = langTranslations[currentLang].play;
+return;
+}
+
+btn.innerText = langTranslations[currentLang].pause;
+unselectScholar();
+closeStoryCard();
+
+timer = setInterval(() => {
+if(currentYear >= 1500){
+clearInterval(timer);
+playing = false;
+btn.innerText = langTranslations[currentLang].replay;
+currentYear = 700;
+updateYear(currentYear);
+return;
+}
+currentYear++;
+updateYear(currentYear);
+}, 65);
+}
+
+function changeLanguage(lang) {
+currentLang = lang;
+
+document.getElementById("btnTr").classList.remove("active");
+document.getElementById("btnEn").classList.remove("active");
+if (lang === 'tr') document.getElementById("btnTr").classList.add("active");
+else document.getElementById("btnEn").classList.add("active");
+
+document.getElementById("lblFilter").innerText = langTranslations[lang].filter;
+document.getElementById("lblScholars").innerText = langTranslations[lang].scholars;
+document.getElementById("infoHint").innerText = langTranslations[lang].hint;
+document.getElementById("lblYear").innerText = langTranslations[lang].year;
+
+document.getElementById("storyBadge").innerText = langTranslations[lang].biography;
+
+let btn = document.getElementById("playBtn");
+btn.innerText = playing ? langTranslations[lang].pause : langTranslations[lang].play;
+
+buildUI();
+drawSharedCities();
+updateYear(currentYear);
+}
+
+let panels = document.querySelectorAll('.panel, #storyCard, #langPanel');
+panels.forEach(p => {
+L.DomEvent.disableScrollPropagation(p);
+L.DomEvent.disableClickPropagation(p);
+});
+
+document.getElementById("yearSlider").oninput = (e) => {
+if (playing) {
+playing = false;
+if (timer) clearInterval(timer);
+let btn = document.getElementById("playBtn");
+btn.innerText = langTranslations[currentLang].play;
+}
+updateYear(+e.target.value);
+};
+
+function buildUI(){
+let box = document.getElementById("checkboxes");
+
+let html = `
+<div style="border-bottom: 1px solid var(--border-glass); padding-bottom: 10px; margin-bottom: 10px;">
+<span style="font-weight: 700; display: block; margin-bottom: 8px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted)">
+${langTranslations[currentLang].themeTitle}
+</span>
+<label style="margin-bottom: 6px;">
+<input type="radio" name="map-theme" value="dark" ${currentTheme === 'dark' ? 'checked' : ''} onchange="setTheme('dark')">
+<span style="font-weight: 600;">${langTranslations[currentLang].darkTheme}</span>
+</label>
+<label style="margin-bottom: 4px;">
+<input type="radio" name="map-theme" value="light" ${currentTheme === 'light' ? 'checked' : ''} onchange="setTheme('light')">
+<span style="font-weight: 600;">${langTranslations[currentLang].lightTheme}</span>
+</label>
+</div>
+`;
+
+scholars.forEach((s, i) => {
+let displayName = (currentLang === 'en') ? s.nameEn : s.name;
+html += `<label><input type="checkbox" ${s.visibility ? 'checked' : ''} onchange="toggleScholar(${i}, this.checked)"><span><span style="color:${s.color}">■</span> ${displayName}</span></label>`;
+});
+
+box.innerHTML = html;
+}
+
+function toggleScholar(index, isChecked){
+scholars[index].visibility = isChecked;
+
+if(!isChecked && selectedScholarIndex === index) {
+unselectScholar();
+}
+updateYear(currentYear);
+}
+
+function setTheme(theme) {
+currentTheme = theme;
+const body = document.body;
+
+if (theme === 'light') {
+body.setAttribute("data-theme", "light");
+baseTileLayer.setUrl(mapStyles.light);
+} else {
+body.setAttribute("data-theme", "dark");
+baseTileLayer.setUrl(mapStyles.dark);
+}
+}
+
+// Zoom bitiminde çizgileri tam yerlerine oturması için yeniden çizdiriyoruz
+map.on('zoomend', () => {
+scholars.forEach(s => {
+if (s.poly && map.hasLayer(s.poly)) {
+s.poly.redraw();
+}
+});
+});
+
+const easyPrint = L.easyPrint({
+title: 'Print map',
+position: 'topright',
+elementsToHide: '.panel, #langPanel, #storyCard',
+exportOnly: true,
+sizeModes: ['Current','A4Portrait','A4Landscape'],
+filename: 'bilim_tarihi_atlasi'
+}).addTo(map);
+
+document.getElementById('exportBtn').addEventListener('click', () => {
+easyPrint.printMap('CurrentSize', 'Bilim_Tarihi_Atlası');
+});
+
+document.getElementById('exportPNGBtn').addEventListener('click', async () => {
+const mapContainer = document.getElementById('map');
+const panels = document.querySelectorAll('.panel, #langPanel, #storyCard');
+panels.forEach(p => p.style.visibility = 'hidden');
+
+try {
+await html2canvas(mapContainer, {useCORS:true, logging:false, allowTaint:false, scale: 2}).then(canvas => {
+const link = document.createElement('a');
+link.download = `bilim_tarihi_atlasi_${Date.now()}.png`;
+link.href = canvas.toDataURL('image/png');
+link.click();
+});
+} catch (err) {
+alert('PNG export sırasında hata.');
+console.error(err);
+} finally {
+panels.forEach(p => p.style.visibility = '');
+}
+});
+
+buildUI();
+drawSharedCities();
+updateYear(currentYear);
+
+window.addEventListener('resize', () => { setTimeout(()=>map.invalidateSize(), 200); });
+
+document.addEventListener('keydown', (event) => {
+  if (event.code !== 'Space' || event.repeat) return;
+
+  const target = event.target;
+  if (target.closest('button, input, textarea, select, a')) return;
+  if (target.closest('li[tabindex], [role="button"]')) return;
+
+  event.preventDefault();
+  togglePlay();
+});
+
+L.control.zoom({ position: 'bottomright' }).addTo(map);
+</script>
+</body>
+</html>
