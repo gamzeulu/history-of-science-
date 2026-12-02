@@ -629,6 +629,8 @@ const mapRenderer = L.canvas({ padding: 0.5 });
 let map = L.map("map", {
 tap: false,
 zoomControl: false,
+touchZoom: true,
+doubleClickZoom: true,
 bounceAtZoomLimits: true,
 renderer: mapRenderer
 }).setView([34, 43], 4);
