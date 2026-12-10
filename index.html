@@ -187,6 +187,9 @@ padding-bottom: 6px; font-weight: 600; letter-spacing: 0.5px;
 }
 #storyCard h3 { font-size: 18px; padding-right: 25px; border-bottom: none; margin-bottom: 4px; }
 #storyContent { font-size: 14px; color: var(--text-content); line-height: 1.6; transition: color 0.3s; }
+#storyContent .scholar-contribution { margin: 0 0 12px; }
+#storyContent .scholar-contribution strong { color: var(--accent); }
+#storyContent hr { border: 0; border-top: 1px solid var(--border-glass); margin: 10px 0; }
 
 #timelineNote { display: block; margin: 4px 0 8px; color: var(--text-muted); font-size: 10px; line-height: 1.35; }
 
@@ -705,6 +708,7 @@ play: "▶ Oynat",
 pause: "⏸ Durdur",
 replay: "▶ Yeniden Başlat",
 biography: "Biyografi",
+contribution: "Bilime katkısı",
 travelDiary: "Seyahat Günlüğü",
 sharedCenter: "Ortak Bilim Merkezi",
 noScholar: "Kayıtlı bilim insanı yok.",
@@ -733,6 +737,7 @@ play: "▶ Play",
 pause: "⏸ Pause",
 replay: "▶ Replay",
 biography: "Biography",
+contribution: "Contributions",
 travelDiary: "Travel Diary",
 sharedCenter: "Shared Science Center",
 noScholar: "No scholars recorded.",
@@ -785,6 +790,8 @@ let sharedCitiesLayer = L.layerGroup();
 const scholars = [
 {
 name: "Cabir bin Hayyan", nameEn: "Jabir ibn Hayyan", color: "#f1c40f", start: 721, visibility: true,
+contribution: "Kimya tarihinde önemli bir yere sahip olan eserler, geleneksel olarak Câbir'e atfedilir. Damıtma ve kristallendirme gibi işlemlerden söz eden bu metinlerin bir bölümünün daha sonraki yüzyıllarda yazıldığı düşünülür; bu nedenle katkıları ihtiyatla değerlendirilir.",
+contributionEn: "Works traditionally attributed to Jabir hold an important place in the history of chemistry and describe processes such as distillation and crystallization. Some texts may have been written in later centuries, so these attributions are treated cautiously.",
 timeline: [
 { year: 721, city: "Tus", pos: ortakSehirler["Tus"].pos,
 story: "Horasan'ın Tus şehrinde doğdu. Eczacı olan babasından maddelerin gizemini öğrendi, gençlik yıllarında ilk felsefi eğitimlerini burada aldı.",
@@ -822,6 +829,8 @@ storyEn: "According to a commonly cited chronology, he died in Tus."
 },
 {
 name: "İbn Sina", nameEn: "Avicenna (Ibn Sina)", color: "#3b82f6", start: 980, visibility: true,
+contribution: "Tıp ve felsefe alanlarında çalıştı. El-Kânûn fi't-Tıbb yüzyıllar boyunca önemli bir tıp başvuru kaynağı oldu; Kitâbü'ş-Şifâ ise felsefe, mantık ve doğa bilimlerini ele alan geniş bir eserdir.",
+contributionEn: "He worked in medicine and philosophy. The Canon of Medicine became an influential medical reference for centuries, while The Book of Healing covers philosophy, logic, and the natural sciences.",
 timeline: [
 { year: 980, city: "Efşene", cityEn: "Afshana", pos: [39.7694, 64.4292],
 story: "Buhara yakınlarındaki Efşene'de doğdu.",
@@ -859,6 +868,8 @@ storyEn: "Returned to Hamadan, where he died."
 },
 {
 name: "El-Biruni", nameEn: "Al-Biruni", color: "#ef4444", start: 973, visibility: true,
+contribution: "Matematik, astronomi, coğrafya ve kültür tarihi üzerine çalıştı. Tahkîku mâ li'l-Hind adlı eserinde Hindistan'ın inanç ve bilim geleneklerini inceleyip aktardı; ölçüm ve gözleme dayalı yöntemleriyle tanındı.",
+contributionEn: "He worked in mathematics, astronomy, geography, and cultural history. In his study of India, he described its religious and scientific traditions; he is also known for methods grounded in measurement and observation.",
 timeline: [
 { year: 973, city: "Kâs", cityEn: "Kath", pos: [41.2110, 61.0827],
 story: "Harezm'in Kâs şehrinde doğdu; matematik ve coğrafya üzerine çalıştı.",
@@ -892,6 +903,8 @@ storyEn: "Died in Ghazni."
 },
 {
 name: "İbn Haldun", nameEn: "Ibn Khaldun", color: "#10b981", start: 1332, visibility: true,
+contribution: "Tarih ve toplum üzerine geliştirdiği fikirleri Mukaddime'de topladı. Devletlerin kuruluş ve çözülüşünü, toplumsal dayanışmayı ve ekonomik hayatı inceleyerek tarih yazımına etkili bir yaklaşım kazandırdı.",
+contributionEn: "He gathered influential ideas on history and society in the Muqaddimah. His analysis of how states rise and decline, social solidarity, and economic life shaped later approaches to writing history.",
 timeline: [
 { year: 1332, city: "Tunus", cityEn: "Tunis", pos: [36.8065, 10.1815],
 story: "Tunus'ta doğdu.",
@@ -937,6 +950,8 @@ storyEn: "Died in Cairo."
 },
 {
 name: "İbn Tufeyl", nameEn: "Ibn Tufayl", color: "#a855f7", start: 1105, visibility: true,
+contribution: "Hekim ve filozoftu. En tanınmış eseri Hay bin Yakzân'da, toplumdan uzakta büyüyen bir kişinin akıl ve gözlem yoluyla bilgiye ulaşmasını anlatan felsefi bir hikâye kurdu.",
+contributionEn: "He was a physician and philosopher. His best-known work, Hayy ibn Yaqzan, is a philosophical story about a person who reaches knowledge through reason and observation while growing up apart from society.",
 timeline: [
 { year: 1105, city: "Guadix", cityEn: "Guadix", pos: [37.2993, -3.1368],
 story: "Endülüs'ün Guadix şehrinde doğdu. Tıp ve felsefe eğitimi aldı.",
@@ -966,6 +981,8 @@ storyEn: "Died in Marrakesh."
 },
 {
 name: "Ebubekir er-Razi", nameEn: "Rhazes (Al-Razi)", color: "#14b8a6", start: 865, visibility: true,
+contribution: "Tıp alanında klinik gözleme önem verdi. Kitâbü'l-Hâvî adlı geniş tıp derlemesiyle ve çiçek ile kızamığı ele aldığı risalesiyle tanındı; hekimlik ve hastane yönetiminde görev yaptı.",
+contributionEn: "He emphasized clinical observation in medicine. He is known for the extensive medical compendium Kitab al-Hawi and a treatise on smallpox and measles, as well as his work as a physician and hospital director.",
 timeline: [
 { year: 865, city: "Rey", cityEn: "Rayy", pos: ortakSehirler["Rey"].pos,
 story: "Rey şehrinde doğdu. Gençliğinde müzik ve simya ile uğraştıktan sonra tıp bilimine yöneldi. Şehrin en büyük hastanesinin başhekimi oldu.",
@@ -991,6 +1008,8 @@ storyEn: "According to a commonly cited chronology, he died in Rayy."
 },
 {
 name: "Ömer Hayyam", nameEn: "Omar Khayyam", color: "#ea580c", start: 1048, visibility: true,
+contribution: "Matematik ve astronomi alanlarında çalıştı. Cebir üzerine yazdığı eserde üçüncü derece denklemleri sınıflandırıp geometrik çözümlerini inceledi; İsfahan'da Celâlî Takvimi'nin hazırlanmasına katkı verdi.",
+contributionEn: "He worked in mathematics and astronomy. In his treatise on algebra, he classified cubic equations and investigated geometric solutions; in Isfahan, he contributed to the preparation of the Jalali calendar.",
 timeline: [
 { year: 1048, city: "Nişabur", cityEn: "Nishapur", pos: ortakSehirler["Nişabur"].pos,
 story: "Nişabur'da doğdu. Felsefe ve edebiyatın yanında harika bir matematikçiydi. Üçüncü derece denklemleri geometri kullanarak çözen ilk kişilerden biri oldu.",
@@ -1032,6 +1051,8 @@ storyEn: "Died in Nishapur."
 },
 {
 name: "İbnü'l-Heysem", nameEn: "Alhazen (Ibn al-Haytham)", color: "#06b6d4", start: 965, visibility: true,
+contribution: "Matematik, fizik ve özellikle optik üzerine çalıştı. Kitâbü'l-Menâzır'da görme, ışığın yansıması ve kırılmasını deney ve gözlemle inceledi; bu yaklaşım optik tarihini etkiledi.",
+contributionEn: "He worked in mathematics, physics, and especially optics. In the Book of Optics, he investigated vision and the reflection and refraction of light through experiment and observation, influencing the history of optics.",
 timeline: [
 { year: 965, city: "Basra", cityEn: "Basra", pos: [30.5085, 47.7804],
 story: "Basra'da doğdu. Matematik, fizik ve ışık üzerine çalıştı.",
@@ -1049,6 +1070,8 @@ storyEn: "According to a commonly cited chronology, he died in Cairo."
 },
 {
 name: "İmam Gazali", nameEn: "Al-Ghazali", color: "#c084fc", start: 1058, visibility: true,
+contribution: "İslam düşüncesi, ahlak ve tasavvuf alanlarında etkili eserler verdi. İhyâ'u Ulûmi'd-Dîn'de dinî hayat ve ahlakı ele aldı; Tehâfütü'l-Felâsife'de dönemin felsefi görüşlerini tartıştı.",
+contributionEn: "He wrote influential works on Islamic thought, ethics, and spirituality. The Revival of the Religious Sciences addresses religious life and ethics; The Incoherence of the Philosophers discusses philosophical ideas of his time.",
 timeline: [
 { year: 1058, city: "Tus", pos: ortakSehirler["Tus"].pos,
 story: "Tus şehrinde doğdu. Kelam ve fıkıh eğitimlerini tamamladıktan sonra genç yaşta büyük bir otorite haline geldi.",
@@ -1101,7 +1124,9 @@ storyEn: "Died in Tus."
 ]
 },
 {
-name: "El-Harezmi", nameEn: "Muhammed ibn Musa al-Khwarizmi", color: "#0d9488", start: 780, visibility: true,
+name: "El-Harezmi", nameEn: "Muhammad ibn Musa al-Khwarizmi", color: "#0d9488", start: 780, visibility: true,
+contribution: "Matematik ve astronomi üzerine çalıştı. El-Kitâbü'l-Muhtasar fî Hisâbi'l-Cebr ve'l-Mukâbele adlı eseri cebirin sistemleşmesinde etkili oldu; adı, “algoritma” sözcüğünün kökenine dönüştü.",
+contributionEn: "He worked in mathematics and astronomy. His Compendious Book on Calculation by Completion and Balancing helped systematize algebra; the Latin form of his name gave rise to the word “algorithm.”",
 timeline: [
 { year: 780, city: "Hive", cityEn: "Khiva", pos: [41.3775, 60.3597],
 story: "Harezm bölgesindeki Hive'de doğduğu kabul edilir; doğum yeri ve yılı kaynaklarda kesin değildir.",
@@ -1250,9 +1275,12 @@ badge.innerText = `${badgeText} (${station.year})`;
 let displayScholarName = (currentLang === 'en') ? s.nameEn : s.name;
 let displayCityName = (currentLang === 'en') ? (station.cityEn || station.city) : station.city;
 let displayStory = (currentLang === 'en') ? station.storyEn : station.story;
+let displayContribution = (currentLang === 'en') ? s.contributionEn : s.contribution;
+let contributionTitle = langTranslations[currentLang].contribution;
 
 document.getElementById("storyTitle").innerText = `${displayScholarName} — ${displayCityName}`;
-document.getElementById("storyContent").innerHTML = displayStory;
+document.getElementById("storyContent").innerHTML =
+`<p class="scholar-contribution"><strong>${contributionTitle}:</strong> ${displayContribution}</p><hr>${displayStory}`;
 
 card.classList.add("active");
 card.setAttribute("aria-hidden", "false");
