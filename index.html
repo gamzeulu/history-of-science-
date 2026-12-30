@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, shrink-to-fit=no">
-<title>Bilim Tarihi İnteraktif Atlası / Interactive Atlas of History of Science</title>
+<title>İlim bulaşıcı mıdır? · Bilginin yolculuğu</title>
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" />
 
@@ -52,37 +52,6 @@ width: 100%; height: 100%;
 z-index: 1;
 background: var(--bg-main);
 }
-
-#brandPanel {
-position: absolute;
-top: 16px;
-left: 50%;
-transform: translateX(-50%);
-z-index: 1001;
-display: flex;
-align-items: center;
-gap: 10px;
-padding: 10px 16px;
-border-radius: 16px;
-white-space: nowrap;
-pointer-events: none;
-}
-
-.brand-mark {
-width: 36px;
-height: 36px;
-display: grid;
-place-items: center;
-border-radius: 12px;
-background: var(--accent);
-color: #fff;
-font-size: 19px;
-font-weight: 700;
-}
-
-.brand-copy { display: flex; flex-direction: column; gap: 2px; }
-.brand-copy strong { color: var(--text-main); font-size: 14px; letter-spacing: 0.01em; }
-.brand-copy small { color: var(--text-muted); font-size: 10px; }
 
 [data-theme="dark"] .leaflet-tile {
 filter: invert(100%) hue-rotate(180deg) brightness(90%) contrast(85%);
@@ -294,10 +263,6 @@ border: 2px solid #fff;
 
 @media(max-width: 767px) {
 .panel { font-size: 11px; padding: 10px; }
-#brandPanel { top: 10px; left: 10px; transform: none; padding: 7px 9px; gap: 7px; }
-.brand-mark { width: 32px; height: 32px; border-radius: 10px; }
-.brand-copy strong { font-size: 12px; }
-.brand-copy small { font-size: 9px; }
 #togglePanel { top: 66px; left: 10px; width: 145px; max-height: 25vh; }
 #activePanel { top: 66px; right: 10px; width: 155px; max-height: 35vh; }
 #langPanel { top: 12px; right: 10px; gap: 5px; }
@@ -321,8 +286,6 @@ button { padding: 10px; font-size: 13px; }
 }
 
 @media(max-width: 380px) {
-.brand-copy small { display: none; }
-.brand-copy strong { font-size: 11px; }
 #togglePanel { width: 132px; }
 #activePanel { width: 142px; }
 }
@@ -492,7 +455,6 @@ outline-offset: 2px;
 #referenceNote { color: var(--text-muted); }
 
 body.intro-active #map,
-body.intro-active #brandPanel,
 body.intro-active #langPanel,
 body.intro-active #togglePanel,
 body.intro-active #activePanel,
@@ -543,98 +505,23 @@ font-size: 11px;
 <div id="referenceContent">
 <p id="referenceNote">Araştırma raporunda kullanılan ortak kaynakça.</p>
 <ul id="referenceList">
-<li>
-<strong data-reference-name data-tr="Câbir b. Hayyân" data-en="Jabir ibn Hayyan">Câbir b. Hayyân</strong>
-<a href="https://islamansiklopedisi.org.tr/cabir-b-hayyan" target="_blank" rel="noopener noreferrer">TDV İslâm Ansiklopedisi</a>
-<a href="https://drive.google.com/file/d/11bVGNOa7UaKKSL-zZJzewGAMWW_WBCSR/view?usp=drive_link" target="_blank" rel="noopener noreferrer">PDF — 162477.pdf (Google Drive)</a>
-<a href="https://drive.google.com/file/d/1nqTERgJq1juP0RCb_2u6sc7uEA-L_Wwb/view?usp=drive_link" target="_blank" rel="noopener noreferrer">PDF — 721264.pdf (Google Drive)</a>
-<a href="https://drive.google.com/file/d/1iRozpbXnILMWtwvV-zU37LCCPhD6evuR/view?usp=drive_link" target="_blank" rel="noopener noreferrer">PDF — 4087491.pdf (Google Drive)</a>
-<a href="https://drive.google.com/file/d/1z2qG08BT-yzafOTEbulVYpsmJ2fvfLMl/view?usp=drive_link" target="_blank" rel="noopener noreferrer">PDF — 5791350.pdf (Google Drive)</a>
-<a href="https://drive.google.com/file/d/1IkAcJkoJ8tj3CMV7TqjtW-gYZ2IGiI4s/view?usp=drive_link" target="_blank" rel="noopener noreferrer">PDF — “Cabir bin Hayyan” (Google Drive)</a>
-<a href="https://drive.google.com/file/d/1ULVsME3sgUxZovakVFqhypQpDVKuOKY3/view?usp=drive_link" target="_blank" rel="noopener noreferrer">PDF — yazi.pdf (Google Drive)</a>
-</li>
-<li>
-<strong data-reference-name data-tr="İbn Sînâ" data-en="Avicenna (Ibn Sina)">İbn Sînâ</strong>
-<a href="https://islamansiklopedisi.org.tr/ibn-sina" target="_blank" rel="noopener noreferrer">TDV İslâm Ansiklopedisi</a>
-<a href="https://dergipark.org.tr/tr/download/article-file/774858" target="_blank" rel="noopener noreferrer">PDF — Çetin Yıldız, “Ebuzziya Tevfik Tarafından Yazılan İbn-i Sînâ Biyografisi” (2019)</a>
-<a href="https://dergipark.org.tr/tr/download/article-file/3529855" target="_blank" rel="noopener noreferrer">PDF — Hilmi Özden, “Büyük Türk Bilgini İbn-i Sînâ” (2023)</a>
-<a href="https://drive.google.com/file/d/1cIOlDWoEeQ3-Q49G3Ffi_MDV3XzmrL8D/view?usp=drive_link" target="_blank" rel="noopener noreferrer">PDF — “Avicenna,” UNESCO Courier (1980; Google Drive)</a>
-<a href="https://drive.google.com/file/d/1dXoS-4-vOHM9GLYzQguyTL3tyDFnR1jo/view?usp=drive_link" target="_blank" rel="noopener noreferrer">PDF — 192018.pdf (Google Drive)</a>
-<a href="https://drive.google.com/file/d/1JkDRpLA69b3Wvkd56CSDEnaNn-G3UUdn/view?usp=drive_link" target="_blank" rel="noopener noreferrer">PDF — A03661.pdf (Google Drive)</a>
-<a href="https://drive.google.com/file/d/1XUCtiT_wdYDV0-g0duoVwroy1bcoW_sr/view?usp=drive_link" target="_blank" rel="noopener noreferrer">PDF — “Biography: Muslim Scholars and Scientists” (Google Drive)</a>
-<a href="https://www.klufelsefe.com/kelime/ibn-sina/kelime/ibn-rusd/alfabe/f/alfabe/y/" target="_blank" rel="noopener noreferrer">KLU Felsefe Ansiklopedisi — İbn Sînâ</a>
-</li>
-<li>
-<strong data-reference-name data-tr="El-Bîrûnî" data-en="Al-Biruni">El-Bîrûnî</strong>
-<a href="https://islamansiklopedisi.org.tr/biruni" target="_blank" rel="noopener noreferrer">TDV İslâm Ansiklopedisi</a>
-<a href="https://drive.google.com/file/d/1E7otzi81xVonpITTXklRroJXxiO0IUhl/view?usp=drive_link" target="_blank" rel="noopener noreferrer">PDF — 04-HammetArslan.pdf (Google Drive)</a>
-<a href="https://drive.google.com/file/d/11laaTzeh2rsoaVJQyx6jjUWRPfal0N7i/view?usp=drive_link" target="_blank" rel="noopener noreferrer">PDF — 396272eng.pdf (Google Drive)</a>
-<a href="https://drive.google.com/file/d/1WRnZ45d8DUBZrfex2lNt2Np_XuT51CqW/view?usp=drive_link" target="_blank" rel="noopener noreferrer">PDF — Mine Demirbilek, “Coğrafya ve Düşünce Tarihi Bağlamında Ebu’r-Reyhân el-Bîrûnî...” (Google Drive)</a>
-<a href="https://drive.google.com/file/d/12WXCz-E5Sa6qHyHAsxbXu93bIEuGfxRK/view?usp=drive_link" target="_blank" rel="noopener noreferrer">PDF — “India by Al-Biruni” (Google Drive)</a>
-<a href="https://drive.google.com/file/d/1tSoI0oVuw86czdwrE_cwF6uA719f0wGN/view?usp=drive_link" target="_blank" rel="noopener noreferrer">PDF — tur.pdf (Google Drive)</a>
-</li>
-<li>
-<strong data-reference-name data-tr="İbn Haldûn" data-en="Ibn Khaldun">İbn Haldûn</strong>
-<a href="https://islamansiklopedisi.org.tr/ibn-haldun" target="_blank" rel="noopener noreferrer">TDV İslâm Ansiklopedisi</a>
-<a href="https://archive.org/download/IbnKhaldunByMohammadAbdullahEnan1941/IbnKhaldunLifeAndWorksByEnan.pdf" target="_blank" rel="noopener noreferrer">PDF — Mohammad Abdullah Enan, “Ibn Khaldun: His Life and Works” (1941; Internet Archive, CC0)</a>
-<a href="https://drive.google.com/file/d/1m59aHPEOucSiwHFc-_m5uYHUGd7fN1Gs/view?usp=drive_link" target="_blank" rel="noopener noreferrer">PDF — 89113.pdf (Google Drive)</a>
-<a href="https://drive.google.com/file/d/1_7oHSJqgdcNsFksq-lF6e1tYctLqsM09/view?usp=drive_link" target="_blank" rel="noopener noreferrer">PDF — 4666380.pdf (Google Drive)</a>
-<a href="https://drive.google.com/file/d/1KdjugDB13nlPh_0oytowp4w8sSCJdOGD/view?usp=drive_link" target="_blank" rel="noopener noreferrer">PDF — M2RH5jDxykMdRsxis.pdf (Google Drive)</a>
-<a href="https://drive.google.com/file/d/1V1hiybtMNuhN0EmvgUvMvVkeYOpYUuV8/view?usp=drive_link" target="_blank" rel="noopener noreferrer">PDF — Sezgin Kızılçelik, Sosyoloji Tarihi 1 (Google Drive)</a>
-<a href="https://www.aa.com.tr/tr/kultur/sosyal-bilimlerin-temellerini-atan-ibn-haldun-vefatinin-620-yilinda-aniliyor/3871037" target="_blank" rel="noopener noreferrer">Anadolu Ajansı — İbn Haldun</a>
-</li>
-<li>
-<strong data-reference-name data-tr="İbn Tufeyl" data-en="Ibn Tufayl">İbn Tufeyl</strong>
-<a href="https://islamansiklopedisi.org.tr/ibn-tufeyl" target="_blank" rel="noopener noreferrer">TDV İslâm Ansiklopedisi</a>
-<a href="https://drive.google.com/file/d/10lcJ3glsWNUCdQrw9PE3_6FBPr8ZlMI0/view?usp=drive_link" target="_blank" rel="noopener noreferrer">PDF — BG46.pdf (Google Drive)</a>
-<a href="https://drive.google.com/file/d/12Vd3KJNiv3aqP9YFz03wqWbkM0wVkINL/view?usp=drive_link" target="_blank" rel="noopener noreferrer">PDF — İslâm Felsefesi Tarihi (Google Drive)</a>
-<a href="https://drive.google.com/file/d/1iRNFrZG00q9-x-spp1B1BZF8uxnSC3RJ/view?usp=drive_link" target="_blank" rel="noopener noreferrer">PDF — sha_shf&amp;f.pdf (Google Drive)</a>
-<a href="https://drive.google.com/file/d/1qc2PAGB51-M4KZv66NA1I5aYLzWw02Db/view?usp=drive_link" target="_blank" rel="noopener noreferrer">HTML kaynak — 1157.html (Google Drive)</a>
-</li>
-<li>
-<strong data-reference-name data-tr="Ebû Bekir er-Râzî" data-en="Abu Bakr al-Razi">Ebû Bekir er-Râzî</strong>
-<a href="https://islamansiklopedisi.org.tr/razi-ebu-bekir" target="_blank" rel="noopener noreferrer">TDV İslâm Ansiklopedisi</a>
-<a href="https://islamdusunceatlasi.org/ebu-bekir-er-razi/68" target="_blank" rel="noopener noreferrer">İslâm Düşünce Atlası</a>
-<a href="https://drive.google.com/file/d/1fgoYHTNC1QmPE83pdCm1Vf1zPeSDonPM/view?usp=drive_link" target="_blank" rel="noopener noreferrer">PDF — “Hekim-filozof Ebu Bekr er-Razi bir mülhid miydi?” (Google Drive)</a>
-</li>
-<li>
-<strong data-reference-name data-tr="Ömer Hayyam" data-en="Omar Khayyam">Ömer Hayyam</strong>
-<a href="https://islamansiklopedisi.org.tr/omer-hayyam" target="_blank" rel="noopener noreferrer">TDV İslâm Ansiklopedisi</a>
-<a href="https://dergipark.org.tr/tr/download/article-file/3650725" target="_blank" rel="noopener noreferrer">PDF — Berna Karagözoğlu, “Büyük Selçuklu Döneminin Ünlü Astronomu Ömer Hayyâm ve Astronomi Çalışmalarının Rubâilerine Yansımaları” (2023)</a>
-<a href="https://drive.google.com/file/d/1o49R3D2J0pimY3cyPvCGlK-qE10eV0uT/view?usp=drive_link" target="_blank" rel="noopener noreferrer">PDF — 08--1998_text.pdf (Google Drive)</a>
-<a href="https://drive.google.com/file/d/1EmgBT935TyB9b8S4RiEUbkHprM0-7bVM/view?usp=drive_link" target="_blank" rel="noopener noreferrer">PDF — File.pdf (Google Drive)</a>
-<a href="https://drive.google.com/file/d/1wkwphILNB1tIun8n3FqXQ6iDqEAqDOA3/view?usp=drive_link" target="_blank" rel="noopener noreferrer">PDF — “In Commemoration of Hakim Omar Khayyam” (Google Drive)</a>
-<a href="https://drive.google.com/file/d/1u8PNiaZMEf4DFZx4UhvrR2k47bq7ppK_/view?usp=drive_link" target="_blank" rel="noopener noreferrer">HTML kaynak — Rubaiyat of Omar Khayyam (Google Drive)</a>
-</li>
-<li>
-<strong data-reference-name data-tr="İbnü’l-Heysem" data-en="Ibn al-Haytham">İbnü’l-Heysem</strong>
-<a href="https://islamansiklopedisi.org.tr/ibnul-heysem" target="_blank" rel="noopener noreferrer">TDV İslâm Ansiklopedisi</a>
-<a href="https://belleten.gov.tr/tam-metin/2412/tur" target="_blank" rel="noopener noreferrer">“İbn El-Heysem'in Işık Üzerine Adlı Çalışması” — Belleten, 61/230 (1997)</a>
-<a href="https://belleten.gov.tr/tam-metin-pdf/2412/tur" target="_blank" rel="noopener noreferrer">PDF (Belleten)</a>
-<a href="https://www.cambridge.org/core/journals/arabic-sciences-and-philosophy/article/abs/ibn-alhaytham-on-binocular-vision-a-precursor-of-physiological-optics/3F587DD7FF9F57F739C96937EB47403F" target="_blank" rel="noopener noreferrer">“Ibn al-Haytham on binocular vision” — Cambridge Core</a>
-<a href="https://drive.google.com/file/d/1cXeD-ngtfGwaTmEKRewh03nuYoG9bl1N/view?usp=drive_link" target="_blank" rel="noopener noreferrer">PDF — 5112602.pdf (Google Drive)</a>
-<a href="https://drive.google.com/file/d/1bJudO6mgkhRs3PKZaScWRO7kbeTaabEq/view?usp=drive_link" target="_blank" rel="noopener noreferrer">PDF — content.pdf (Google Drive)</a>
-<a href="https://drive.google.com/file/d/1bKi76ocEOfUdux88kQYHe6eENsv8JaFl/view?usp=drive_link" target="_blank" rel="noopener noreferrer">PDF — science.1074591.pdf (Google Drive)</a>
-<a href="https://drive.google.com/file/d/1wOrQbCrPIUhM6jbbyYosUybDfeSXOOKk/view?usp=drive_link" target="_blank" rel="noopener noreferrer">PDF — yazi.pdf (Google Drive)</a>
-<a href="https://drive.google.com/file/d/1SAI7Mlkb2U01F3ZBwgwTCssL0Avh2Q8K/view?usp=drive_link" target="_blank" rel="noopener noreferrer">PDF — TÜBA, 978-625-8352-07-8 (Google Drive)</a>
-</li>
-<li>
-<strong data-reference-name data-tr="İmam Gazzâlî" data-en="Al-Ghazali">İmam Gazzâlî</strong>
-<a href="https://islamansiklopedisi.org.tr/gazzali" target="_blank" rel="noopener noreferrer">TDV İslâm Ansiklopedisi</a>
-<a href="https://drive.google.com/file/d/1PS1I8hSeu23MIzKOw20v7vubRDhHWb9X/view?usp=drive_link" target="_blank" rel="noopener noreferrer">PDF — 116904.pdf (Google Drive)</a>
-<a href="https://drive.google.com/file/d/1dFPUstdPbsdGZh9r8pkGkfqDTM020jdA/view?usp=drive_link" target="_blank" rel="noopener noreferrer">HTML kaynak — “al-Ghazālī” (Google Drive)</a>
-</li>
-<li>
-<strong data-reference-name data-tr="El-Hârezmî" data-en="Al-Khwarizmi">El-Hârezmî</strong>
-<a href="https://mathshistory.st-andrews.ac.uk/Biographies/Al-Khwarizmi/" target="_blank" rel="noopener noreferrer">MacTutor History of Mathematics Archive</a>
-<a href="https://doi.org/10.47425/marifetname.vi.1859250" target="_blank" rel="noopener noreferrer">Aykut Özbayraktar, “Abbâsîlerin İlk Döneminde Bağdat’ta Etkili Olan Hârezmli Âlimler” — Marifetname (2026)</a>
-<a href="https://dergipark.org.tr/tr/download/article-file/5583819" target="_blank" rel="noopener noreferrer">PDF (Marifetname)</a>
-<a href="https://dergipark.org.tr/tr/download/article-file/2675733" target="_blank" rel="noopener noreferrer">PDF — Sümeyye Güneş, “İslâm Bilimini Kurumsallaştıran Bir Akademi: Beytülhikme” (2022)</a>
-<a href="https://drive.google.com/file/d/1gyXKhWPQaktP2-i9Ue8ig8pcyb8EVCLs/view?usp=drive_link" target="_blank" rel="noopener noreferrer">PDF — 488565.pdf (Google Drive)</a>
-<a href="https://drive.google.com/file/d/1hiq6KH8DfIrOoDGHFbD69JGUa9wAfTHo/view?usp=drive_link" target="_blank" rel="noopener noreferrer">PDF — File-1.pdf (Google Drive)</a>
-<a href="https://drive.google.com/file/d/1i9_H_VG0-Gz2y9THVDuOz4OUDhWqkOr0/view?usp=drive_link" target="_blank" rel="noopener noreferrer">PDF — “Hârizmî, Muhammed b. Mûsâ” (Google Drive)</a>
-<a href="https://drive.google.com/file/d/13We4HHHlZX3cYc0gj8mvRiwyTjgBMqOn/view?usp=drive_link" target="_blank" rel="noopener noreferrer">HTML kaynak — harizmi-kimdir.html (Google Drive)</a>
-</li>
+<li><span>AbdulAziz, A. M. (2019). The House of Wisdom (Bayt al-Hikmah), an educational institution during the time of the Abbasid dynasty: A historical perspective. Pertanika Journal of Social Sciences &amp; Humanities.</span></li>
+<li><a href="https://doi.org/10.29288/ilted.1639352" target="_blank" rel="noopener noreferrer">Akyürek, Y. (2025). Endülüs'te rihle kültürü: İbn Beşküvâl'in es-Sıla'sında ilim ve seyahatin izleri. İlahiyat Tetkikleri Dergisi, 64(1), 106–122.</a></li>
+<li><a href="https://islamansiklopedisi.org.tr/ibn-sina" target="_blank" rel="noopener noreferrer">Alper, Ö. M. (1999). İbn Sînâ. TDV İslâm Ansiklopedisi (Cilt 20, ss. 337–345). Türkiye Diyanet Vakfı Yayınları.</a></li>
+<li><span>Arslan, H. (2022). Dinler tarihçisi olarak Bîrûnî: Hint dinlerine yönelik (Cilt 4). Türk Tarih Kurumu Yayınları.</span></li>
+<li><span>Fazlıoğlu, İ. (1997). Hârizmî, Muhammed b. Mûsâ. TDV İslâm Ansiklopedisi (Cilt 16, ss. 224–227). Türkiye Diyanet Vakfı Yayınları.</span></li>
+<li><span>Griffel, F. (2010). Al-Ghazālī. The Islamic World içinde. Routledge.</span></li>
+<li><a href="https://islamansiklopedisi.org.tr/cabir-b-hayyan" target="_blank" rel="noopener noreferrer">Kaya, M. (1992). Câbir b. Hayyân. TDV İslâm Ansiklopedisi (Cilt 6). Türkiye Diyanet Vakfı Yayınları.</a></li>
+<li><a href="https://islamansiklopedisi.org.tr/ibnul-heysem" target="_blank" rel="noopener noreferrer">Kaya, M. (1999). İbnü'l-Heysem. TDV İslâm Ansiklopedisi (Cilt 21, ss. 113–118). Türkiye Diyanet Vakfı Yayınları.</a></li>
+<li><a href="https://islamansiklopedisi.org.tr/razi-ebu-bekir" target="_blank" rel="noopener noreferrer">Kaya, M. (2007). Râzî, Ebû Bekir. TDV İslâm Ansiklopedisi (Cilt 34, ss. 479–485). Türkiye Diyanet Vakfı Yayınları.</a></li>
+<li><span>Kuhn, T. S. (2008). Bilimsel devrimlerin yapısı (N. Kuyaş, Çev.). Kırmızı Yayınları.</span></li>
+<li><span>Lauri, M. (2017). Ibn Ṭufayl. Oxford Bibliographies. Oxford University Press.</span></li>
+<li><a href="https://zenodo.org/records/3343946" target="_blank" rel="noopener noreferrer">Okumuşlar. (2019). Ehl-i Sünnetin kurumlaşmasında Nizamiye medreselerinin etkisi. Zenodo.</a></li>
+<li><a href="https://www.oxfordlearnersdictionaries.com/" target="_blank" rel="noopener noreferrer">Oxford Learner's Dictionaries. (2024). Science. Oxford University Press.</a></li>
+<li><span>Ronan, C. A. (2003). Bilim tarihi: Dünya kültürlerinde bilimin tarihi ve gelişmesi (E. İhsanoğlu &amp; F. Günergun, Çev.). TÜBİTAK Yayınları.</span></li>
+<li><span>Sezgin, F. (2007). İslam'da bilim ve teknik. Kültür ve Turizm Bakanlığı Yayınları.</span></li>
+<li><span>Uludağ, S. (2001). İbn Haldun: Hayatı, eserleri, fikirleri. Harf Yayınları.</span></li>
+<li><a href="https://islamansiklopedisi.org.tr/omer-hayyam" target="_blank" rel="noopener noreferrer">Unat, Y. (2007). Ömer Hayyâm. TDV İslâm Ansiklopedisi (Cilt 34, ss. 67–71). Türkiye Diyanet Vakfı Yayınları.</a></li>
 </ul>
 </div>
 </details>
@@ -642,14 +529,6 @@ font-size: 11px;
 </main>
 
 <div id="map" aria-label="Interactive historical map"></div>
-
-<div id="brandPanel" class="panel" aria-label="Interactive atlas of history of science">
-<span class="brand-mark" aria-hidden="true">✦</span>
-<span class="brand-copy">
-<strong id="brandTitle">Bilim Tarihi Atlası</strong>
-<small id="brandSubtitle">Bilginin yolculuğu · 700–1500</small>
-</span>
-</div>
 
 <div id="langPanel">
 <button class="lang-btn active" id="btnTr" onclick="changeLanguage('tr')">TR 🇹🇷</button>
@@ -699,8 +578,6 @@ const langTranslations = {
 tr: {
 filter: "Filtrele",
 scholars: "Bilim İnsanları",
-brandTitle: "Bilim Tarihi Atlası",
-brandSubtitle: "Bilginin yolculuğu · 700–1500",
 introEyebrow: "700–1500 · Bilginin yolculuğu",
 introQuestion: "İlim bulaşıcı mıdır?",
 introDescription: "On âlimin izini sürerek bilginin şehirler arasında nasıl yayıldığını birlikte keşfedelim.",
@@ -728,8 +605,6 @@ lightTheme: "☀️ Aydınlık Mod"
 en: {
 filter: "Filter",
 scholars: "Scholars",
-brandTitle: "History of Science Atlas",
-brandSubtitle: "The journey of knowledge · 700–1500",
 introEyebrow: "700–1500 · The journey of knowledge",
 introQuestion: "Is knowledge contagious?",
 introDescription: "Follow ten scholars and explore how knowledge travelled between cities.",
@@ -755,54 +630,6 @@ darkTheme: "🌙 Dark Mode",
 lightTheme: "☀️ Light Mode"
 }
 };
-
-function buildCommonBibliography() {
-const list = document.getElementById("referenceList");
-const references = [];
-references.push(
-{ label: "AbdulAziz, A. M. (2019). The House of Wisdom (Bayt al-Hikmah), an educational institution during the time of the Abbasid dynasty: A historical perspective. Pertanika Journal of Social Sciences & Humanities." },
-{ label: "Akyürek, Y. (2025). Endülüs'te rihle kültürü: İbn Beşküvâl'in es-Sıla'sında ilim ve seyahatin izleri. İlahiyat Tetkikleri Dergisi, 64(1), 106–122.", url: "https://doi.org/10.29288/ilted.1639352" },
-{ label: "Alper, Ö. M. (1999). İbn Sînâ. TDV İslâm Ansiklopedisi (Cilt 20, ss. 337–345). Türkiye Diyanet Vakfı Yayınları.", url: "https://islamansiklopedisi.org.tr/ibn-sina" },
-{ label: "Arslan, H. (2022). Dinler tarihçisi olarak Bîrûnî: Hint dinlerine yönelik (Cilt 4). Türk Tarih Kurumu Yayınları." },
-{ label: "Fazlıoğlu, İ. (1997). Hârizmî, Muhammed b. Mûsâ. TDV İslâm Ansiklopedisi (Cilt 16, ss. 224–227). Türkiye Diyanet Vakfı Yayınları." },
-{ label: "Griffel, F. (2010). Al-Ghazālī. The Islamic World içinde. Routledge." },
-{ label: "Kaya, M. (1992). Câbir b. Hayyân. TDV İslâm Ansiklopedisi (Cilt 6). Türkiye Diyanet Vakfı Yayınları.", url: "https://islamansiklopedisi.org.tr/cabir-b-hayyan" },
-{ label: "Kaya, M. (1999). İbnü'l-Heysem. TDV İslâm Ansiklopedisi (Cilt 21, ss. 113–118). Türkiye Diyanet Vakfı Yayınları.", url: "https://islamansiklopedisi.org.tr/ibnul-heysem" },
-{ label: "Kaya, M. (2007). Râzî, Ebû Bekir. TDV İslâm Ansiklopedisi (Cilt 34, ss. 479–485). Türkiye Diyanet Vakfı Yayınları.", url: "https://islamansiklopedisi.org.tr/razi-ebu-bekir" },
-{ label: "Kuhn, T. S. (2008). Bilimsel devrimlerin yapısı (N. Kuyaş, Çev.). Kırmızı Yayınları." },
-{ label: "Lauri, M. (2017). Ibn Ṭufayl. Oxford Bibliographies. Oxford University Press." },
-{ label: "Okumuşlar. (2019). Ehl-i Sünnetin kurumlaşmasında Nizamiye medreselerinin etkisi. Zenodo.", url: "https://zenodo.org/records/3343946" },
-{ label: "Oxford Learner's Dictionaries. (2024). Science. Oxford University Press.", url: "https://www.oxfordlearnersdictionaries.com" },
-{ label: "Ronan, C. A. (2003). Bilim tarihi: Dünya kültürlerinde bilimin tarihi ve gelişmesi (E. İhsanoğlu & F. Günergun, Çev.). TÜBİTAK Yayınları." },
-{ label: "Sezgin, F. (2007). İslam'da bilim ve teknik. Kültür ve Turizm Bakanlığı Yayınları." },
-{ label: "Uludağ, S. (2001). İbn Haldun: Hayatı, eserleri, fikirleri. Harf Yayınları." },
-{ label: "Unat, Y. (2007). Ömer Hayyâm. TDV İslâm Ansiklopedisi (Cilt 34, ss. 67–71). Türkiye Diyanet Vakfı Yayınları.", url: "https://islamansiklopedisi.org.tr/omer-hayyam" }
-);
-
-const uniqueReferences = new Map();
-references.forEach((reference) => {
-const key = reference.url || reference.label;
-uniqueReferences.set(key, reference);
-});
-
-list.textContent = "";
-Array.from(uniqueReferences.values())
-.sort((a, b) => a.label.localeCompare(b.label, currentLang === "tr" ? "tr" : "en"))
-.forEach((reference) => {
-const item = document.createElement("li");
-const entry = document.createElement(reference.url ? "a" : "span");
-entry.textContent = reference.label;
-if (reference.url) {
-entry.href = reference.url;
-entry.target = "_blank";
-entry.rel = "noopener noreferrer";
-}
-item.appendChild(entry);
-list.appendChild(item);
-});
-}
-
-buildCommonBibliography();
 
 const ortakSehirler = {
   "Harezm": { pos: [41.5000, 60.0000], nameEn: "Khwarazm" },
@@ -1513,8 +1340,6 @@ document.getElementById(lang === 'tr' ? "introBtnTr" : "introBtnEn").classList.a
 
 document.getElementById("lblFilter").innerText = langTranslations[lang].filter;
 document.getElementById("lblScholars").innerText = langTranslations[lang].scholars;
-document.getElementById("brandTitle").innerText = langTranslations[lang].brandTitle;
-document.getElementById("brandSubtitle").innerText = langTranslations[lang].brandSubtitle;
 document.getElementById("introEyebrow").innerText = langTranslations[lang].introEyebrow;
 document.getElementById("introQuestion").innerText = langTranslations[lang].introQuestion;
 document.getElementById("introDescription").innerText = langTranslations[lang].introDescription;
@@ -1522,9 +1347,6 @@ document.getElementById("revealAtlasLabel").innerText = langTranslations[lang].r
 document.getElementById("referencesTitle").innerText = langTranslations[lang].references;
 let referenceNote = document.getElementById("referenceNote");
 if (referenceNote) referenceNote.innerText = langTranslations[lang].referencesNote;
-document.querySelectorAll("[data-reference-name]").forEach((name) => {
-name.innerText = name.dataset[lang];
-});
 document.getElementById("homeLabel").innerText = langTranslations[lang].home;
 document.getElementById("infoHint").innerText = langTranslations[lang].hint;
 document.getElementById("lblYear").innerText = langTranslations[lang].year;
