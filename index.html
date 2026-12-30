@@ -758,10 +758,7 @@ lightTheme: "☀️ Light Mode"
 
 function buildCommonBibliography() {
 const list = document.getElementById("referenceList");
-const references = Array.from(list.querySelectorAll("a")).map((link) => ({
-label: link.textContent.trim(),
-url: link.href
-}));
+const references = [];
 references.push(
 { label: "AbdulAziz, A. M. (2019). The House of Wisdom (Bayt al-Hikmah), an educational institution during the time of the Abbasid dynasty: A historical perspective. Pertanika Journal of Social Sciences & Humanities." },
 { label: "Akyürek, Y. (2025). Endülüs'te rihle kültürü: İbn Beşküvâl'in es-Sıla'sında ilim ve seyahatin izleri. İlahiyat Tetkikleri Dergisi, 64(1), 106–122.", url: "https://doi.org/10.29288/ilted.1639352" },
